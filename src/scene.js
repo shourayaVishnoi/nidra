@@ -10,7 +10,7 @@ const makeMoon=()=>sheet(440,q=>{const R=220;q.translate(R,R);q.beginPath();q.ar
   for(let i=0;i<150;i++){const a=h(i)*TAU,d=Math.sqrt(h(i+99))*.96,x=Math.cos(a)*d,y=Math.sin(a)*d,r=.006+.022*Math.pow(h(i+55),3);blob(x,y,r*2.4,lit,.2);blob(x+r*.4,y+r*.4,r*.9,sea,.2)}for(let i=0;i<26;i++){const a=h(i+300)*TAU,d=Math.sqrt(h(i+400))*.9;blob(Math.cos(a)*d,Math.sin(a)*d,.08+.14*h(i+500),i%2?lit:sea,.1)}
   blob(-.12,.7,.2,lit,.5);blob(-.12,.7,.035,sea,.5);blob(-.36,-.06,.1,lit,.5)});
 const makeSky=()=>{puff=makePuff();MOON=makeMoon()};makeSky();
-function scene(cv,W,H,o){
+function lake(cv,W,H,o){
   const puff0=puff,MOON0=MOON,mini=!!o.cam,g=cv.getContext('2d'),U=mini?H:Math.min(H,W*1.4),P=cv.width/W,sp=Math.min(1,W/(U*1.15));
   const sh=mini?H*.8:o.shore,hz=mini?H*.6:sh*.79,mx=W/2,my=mini?H*.31:hz*.44,mr=mini?H*.14:Math.min(H*.1,W*.17,hz*.21);
   const cs=U*(mini?.15:.105),cx=mini?W*.78:Math.max(W*.8,W-U*.42),jx=cx-U*.22*sp,jy=sh-U*.028;

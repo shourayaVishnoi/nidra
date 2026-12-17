@@ -18,7 +18,10 @@ F='fonts/'
 fonts=f"""/* Tenor Sans and Albert Sans, SIL Open Font License 1.1 */
 @font-face{{font-family:"Tenor Sans";font-display:swap;src:url(data:font/woff2;base64,{f(F+'tenor-sans-latin-400-normal.woff2')}) format("woff2")}}
 @font-face{{font-family:"Albert Sans Variable";font-display:swap;font-weight:100 900;src:url(data:font/woff2;base64,{f(F+'albert-sans-latin-wght-normal.woff2')}) format("woff2")}}"""
-for k,v in (('/*FONTS*/',fonts),('/*DSP*/',open('dsp.js').read()),('/*SCENE*/',open('scene.js').read())):
+for fam,wt,path in (('Forum',400,'forum-latin-400-normal.woff2'),('Josefin Sans',300,'josefin-sans-latin-300-normal.woff2'),('Gowun Batang',400,'gowun-batang-latin-400-normal.woff2'),('Zen Old Mincho',400,'zen-old-mincho-latin-400-normal.woff2'),('Jost',300,'jost-latin-300-normal.woff2')):
+    fonts+=f'\n@font-face{{font-family:"{fam}";font-display:swap;font-weight:{wt};src:url(data:font/woff2;base64,{f(F+path)}) format("woff2")}}'
+
+for k,v in (('/*FONTS*/',fonts),('/*DSP*/',open('dsp.js').read()),('/*SCENE*/',open('scene.js').read()+open('worlds.js').read())):
     assert p.count(k)==1,k; p=p.replace(k,v)
 # the hosted app: same page, plus what a browser needs to install it and run it offline
 import os,hashlib

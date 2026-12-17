@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Nidra</title>
-<meta name="claude:search" content="A sleep and meditation sound app with a moonlit lake that shows whatever is playing. Mix forty sounds such as white noise, rain, ocean, Om, tanpura and singing bowls, start ready-made nights, sit timed meditations with bells, set a sleep timer that wanes the moon, follow a breathing guide, set a gentle alarm and choose from nine calm colour themes. Also known as a white noise app, meditation timer or sleep timer.">
+<meta name="claude:search" content="A sleep and meditation sound app with illustrated night scenes that show whatever is playing. Mix forty sounds such as white noise, rain, ocean, Om, tanpura and singing bowls, start ready-made nights, sit timed meditations with bells, set a sleep timer that wanes the moon, follow a breathing guide, set a gentle alarm and choose from six illustrated scenes and eleven calm palettes. Also known as a white noise app, meditation timer or sleep timer.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#21151b">
 <style>
@@ -13,13 +13,13 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:24px;scroll-behavior:smooth;background:var(--ground)}
 body{margin:0;background:var(--ground);color:var(--ink);font:400 16px/1.55 "Albert Sans Variable",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
-h1,h2,h3,.t{font-family:"Tenor Sans",Optima,Candara,serif;font-weight:400;line-height:1.1;margin:0}
+h1,h2,h3,.t{font-family:var(--disp);font-weight:400;line-height:1.1;margin:0}
 h2{font-size:clamp(30px,4.2vw,44px)}h3{font-size:21px}p{margin:0}ul{list-style:none;margin:0;padding:0}
 button,input,select,textarea{font:inherit;color:inherit}button{background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
 :focus-visible{outline:2px solid var(--shell);outline-offset:4px;border-radius:4px}
 [hidden]{display:none!important}.soft{color:var(--soft)}
 .band{padding:clamp(44px,7vw,88px) var(--g)}.in{max-width:1180px;margin:auto}
-.btn{min-height:44px;padding:0 20px;border:1px solid #7b5c64;border-radius:22px;transition:background .3s,border-color .3s,color .3s}
+.btn{min-height:44px;padding:0 20px;border:1px solid #7b5c64;border-radius:var(--rb);transition:background .3s,border-color .3s,color .3s}
 .btn:hover{border-color:var(--shell)}.btn[aria-pressed=true],.btn.on,.btn.main{background:var(--shell);border-color:var(--shell);color:#2a1a21}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:32px;margin:0;background:none;cursor:pointer;--v:50%}
@@ -29,12 +29,23 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;heigh
 input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--shell);border:0}
 .sw{display:inline-flex;align-items:center;gap:12px;min-height:44px}.sw i{width:52px;height:30px;border-radius:15px;border:1px solid #8d6d74;position:relative;transition:background .3s}.sw i::after{content:"";position:absolute;width:20px;height:20px;border-radius:50%;left:4px;top:4px;background:#c3aaa9;transition:transform .3s,background .3s}.sw[aria-checked=true] i{background:var(--shell);border-color:var(--shell)}.sw[aria-checked=true] i::after{transform:translateX(22px);background:#2a1a21}
 select,input[type=text],input[type=number],textarea{background:#2c1c24;border:1px solid #7b5c64;border-radius:6px;min-height:44px;padding:8px 12px;width:100%}
+/* each scene has its own lettering and shapes */
+:root{--disp:"Tenor Sans",Optima,Candara,serif;--rb:22px;--rp:50%;--rc:3px;--asp:4/3}
+[data-world=jharokha]{--disp:Forum,"Tenor Sans",serif;--rb:4px;--rp:50% 50% 12px 12px/62% 62% 12px 12px;--rc:50% 50% 3px 3px/34% 34% 3px 3px;--asp:1/1.12}
+[data-world=shore]{--disp:"Josefin Sans","Tenor Sans",sans-serif;--rb:22px;--rc:18px;--asp:16/10}
+[data-world=seat]{--disp:"Gowun Batang","Tenor Sans",serif;--rb:8px;--rp:22px;--rc:2px;--asp:1/1}
+[data-world=zen]{--disp:"Zen Old Mincho","Tenor Sans",serif;--rb:0px;--rc:0px;--asp:3/4}
+[data-world=orbit]{--disp:Jost,"Tenor Sans",sans-serif;--rb:22px;--rc:50%;--asp:1/1}
+[data-world=orbit] .t,[data-world=orbit] :is(h1,h2,h3){font-weight:300;letter-spacing:.01em}[data-world=shore] :is(h1,h2,h3,.t){font-weight:300;line-height:1.2;padding-top:.08em}[data-world=zen] :is(h1,h2,h3){letter-spacing:.02em}[data-world=jharokha] :is(h1){font-size:clamp(36px,5.6vw,58px)}
+[data-world=jharokha] :is(#nights,#sit) :is(h2,h2+p){text-align:center;margin-left:auto;margin-right:auto}[data-world=jharokha] .grid :is(.t,small),[data-world=orbit] .grid :is(.t,small){text-align:center}
+[data-world=seat] .grid .n{position:relative}[data-world=seat] .grid .p::after{content:"";position:absolute;inset:0;border:7px solid #4b333d;background:linear-gradient(#4b333d,#4b333d) 50% 0/5px 100% no-repeat,linear-gradient(#4b333d,#4b333d) 0 38%/100% 5px no-repeat;pointer-events:none}
+[data-world=zen] .btn{border-width:0 0 1px;padding:0 6px}[data-world=zen] .btn:is(.main,[aria-pressed=true]){border-width:1px;padding:0 22px}
+@media(min-width:901px){[data-world=shore] .grid{grid-template-columns:repeat(3,minmax(0,1fr))}[data-world=shore] .grid li:nth-child(-n+2){grid-column:span 1}[data-world=zen] .grid{column-gap:34px}[data-world=orbit] .grid{column-gap:44px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <script>
 /*THEME*/
-try{useRamp(JSON.parse(localStorage.getItem('nidra1')||'{}').theme)}catch(e){}
-paintPage();
+{let s={};try{s=JSON.parse(localStorage.getItem('nidra1')||'{}')}catch(e){}useRamp(s.theme,s.hue);dress(s.world);paintPage()}
 </script>
 </head>
 <body>
@@ -52,11 +63,13 @@ nav a{color:var(--ink);text-decoration:none;line-height:44px}nav a:hover{color:v
 #ctl{display:grid;grid-template-columns:1fr 84px 1fr;align-items:center;gap:clamp(16px,4vw,36px);margin:clamp(14px,3vh,28px) auto;max-width:620px}
 #left{text-align:right}#left .t{font-size:30px;font-variant-numeric:tabular-nums;display:block}#left small{font-size:14px;color:#d9c3bf}
 #time i{font-style:normal;display:inline-block;width:.59em;text-align:center}
-#play{width:84px;height:84px;border-radius:50%;background:var(--shell);color:#2a1a21;display:grid;place-items:center;transition:transform .4s}
+#play{width:84px;height:84px;border-radius:var(--rp);background:var(--shell);color:#2a1a21;display:grid;place-items:center;transition:transform .4s}
 #play:hover{transform:scale(1.04)}#play svg{width:28px;height:28px}
+/* two scenes put the player beside the picture */
+@media(min-width:900px){[data-world=seat] #deck,[data-world=zen] #deck{margin:auto 0;width:min(470px,42vw);text-align:left;padding:0 0 4vh}:is([data-world=seat],[data-world=zen]) #ctl{grid-template-columns:84px auto minmax(0,1fr);margin:30px 0;gap:26px}:is([data-world=seat],[data-world=zen]) #play{order:-1}:is([data-world=seat],[data-world=zen]) #left{text-align:left}:is([data-world=seat],[data-world=zen]) #times{justify-content:flex-start;margin-left:-13px}:is([data-world=seat],[data-world=zen]) :is(#breath,#sitting){right:auto;left:var(--g);width:42vw;text-align:left;padding:0;bottom:0;top:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}:is([data-world=seat],[data-world=zen]) #sitting .row{justify-content:flex-start}}
 #right{text-align:left}#right label{font-size:14px;color:#d9c3bf;display:block}#right input{max-width:190px}
 #times{display:flex;flex-wrap:wrap;justify-content:center;gap:2px}
-#times button{min-height:44px;padding:0 13px;border-radius:22px;color:#e0cdc8}#times button:hover{color:#fff}
+#times button{min-height:44px;padding:0 13px;border-radius:var(--rb);color:#e0cdc8}#times button:hover{color:#fff}
 #times [aria-pressed=true]{background:#f3e6de24;color:#fff;box-shadow:inset 0 0 0 1px #eccdbb90}
 claude-share:not(:defined){display:none}claude-share{--claude-color:#f3e6de;--claude-background:transparent;--claude-radius:22px;--claude-height:44px}
 @media(max-width:980px){#instNav{display:none}}@media(max-width:760px){nav a:not(.keep){display:none}nav{gap:14px}nav .btn{padding:0 17px}nav .w{display:none}}
@@ -64,7 +77,7 @@ claude-share:not(:defined){display:none}claude-share{--claude-color:#f3e6de;--cl
 @media(max-width:480px){#ctl{grid-template-columns:1fr 76px 1fr;gap:14px}#play{width:76px;height:76px}#left .t{font-size:24px}#times button{padding:0 11px}header{height:64px}}
 </style>
 <section id="top" aria-label="Player">
-  <canvas id="scene" role="img" aria-label="A moonlit lake between hills that shows the sounds you are playing"></canvas>
+  <canvas id="scene" role="img" aria-label="A night scene that shows the sounds you are playing"></canvas>
   <header>
     <span class="t">Nidra</span>
     <nav aria-label="Page"><a href="#nights">Nights</a><a href="#sit" class="keep">Meditate</a><a href="#sounds">Sounds</a><a href="#unwind">Unwind</a><a href="#wake">Wake</a><button class="btn" id="instNav" type="button" hidden>Install app</button><button id="look" type="button" aria-label="Change theme" title="Change theme"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path fill="currentColor" d="M12 5.5a6.5 6.5 0 0 1 0 13z"/></svg></button><button class="btn" id="dimOn" type="button">Dim<span class="w"> screen</span></button><claude-share></claude-share></nav>
@@ -84,7 +97,7 @@ claude-share:not(:defined){display:none}claude-share{--claude-color:#f3e6de;--cl
 <style>
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 20px;margin-top:34px}
 .grid li{position:relative}.grid .n{display:block;width:100%}
-.grid canvas{width:100%;aspect-ratio:4/3;display:block;border-radius:3px;margin-bottom:14px;opacity:.9;transition:opacity .5s}
+.grid .p{display:block;position:relative;margin-bottom:14px}.grid canvas{width:100%;aspect-ratio:var(--asp);object-fit:cover;display:block;border-radius:var(--rc);opacity:.9;transition:opacity .5s}
 .grid .n:hover canvas,.grid .on canvas{opacity:1}.grid .on canvas{box-shadow:0 0 0 1px var(--ground),0 0 0 2px var(--shell)}
 .grid .t{display:block;font-size:20px}.grid small{display:block;color:var(--soft);font-size:14.5px;margin-top:5px}
 .grid .x{position:absolute;right:6px;top:6px;width:44px;height:44px;display:grid;place-items:center;font-size:22px;color:#fff}
@@ -98,13 +111,13 @@ claude-share:not(:defined){display:none}claude-share{--claude-color:#f3e6de;--cl
 <style>
 #sit{background:#2f1d27}#sit h2+p{margin:12px 0 0;color:var(--soft);max-width:60ch}
 #plan{border-top:1px solid #573e48;margin-top:44px;padding-top:28px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:26px clamp(32px,6vw,90px);align-items:end}
-#plan h3{margin-bottom:12px}#mins{display:flex;flex-wrap:wrap;gap:4px;margin-left:-6px}#mins button{min-height:48px;min-width:58px;padding:0 12px;border-radius:24px;text-align:center;font:400 22px "Tenor Sans",serif;color:#e0cdc8}#mins button:hover{color:#fff}#mins [aria-pressed=true]{background:var(--shell);color:#2a1a21}
+#plan h3{margin-bottom:12px}#mins{display:flex;flex-wrap:wrap;gap:4px;margin-left:-6px}#mins button{min-height:48px;min-width:58px;padding:0 12px;border-radius:var(--rb);text-align:center;font:400 22px var(--disp);color:#e0cdc8}#mins button:hover{color:#fff}#mins [aria-pressed=true]{background:var(--shell);color:#2a1a21}
 #plan .f{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}#plan label{font-size:14.5px;color:var(--soft)}#plan select{margin-top:6px;color:var(--ink);font-size:16px;background:#23161c}
-#go{min-height:60px;border-radius:30px;width:100%;font:400 21px "Tenor Sans",serif;text-align:center}#week{margin-top:12px;text-align:center;font-size:14.5px;color:var(--soft);min-height:1.55em}
+#go{min-height:60px;border-radius:calc(var(--rb)*1.36);width:100%;font:400 21px var(--disp);text-align:center}#week{margin-top:12px;text-align:center;font-size:14.5px;color:var(--soft);min-height:1.55em}
 @media(max-width:820px){#plan{grid-template-columns:minmax(0,1fr)}}@media(max-width:520px){#plan .f{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band" id="sit"><div class="in">
-  <h2>Sit for a while</h2><p>Choose a mood to hear it, then set your time. A bell opens the session and three bells close it, while the moon slowly fills.</p>
+  <h2>Sit for a while</h2><p>Choose a mood to hear it, then set your time. A bell opens the session and three bells close it, while the scene slowly keeps the time.</p>
   <ul id="moods" class="grid"></ul>
   <div id="plan"><div><h3 id="mLab">Minutes</h3><div id="mins" role="group" aria-labelledby="mLab"></div>
     <div class="f"><label>Sound<select id="zMix"></select></label><label>Bell<select id="zBell"><option value="bellBowl">Singing bowl</option><option value="bellTemple">Temple bell</option><option value="bellGong">Gong</option></select></label><label>Bell in between<select id="zEvery"><option value="0">None</option><option value="1">Every minute</option><option value="2">Every 2 minutes</option><option value="5">Every 5 minutes</option><option value="10">Every 10 minutes</option></select></label></div></div>
@@ -146,14 +159,14 @@ claude-share:not(:defined){display:none}claude-share{--claude-color:#f3e6de;--cl
 @media(max-width:760px){#unwind .in{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band" id="unwind"><div class="in">
-  <div><h2>Breathe with the moon</h2><p>Pick a rhythm. The moon grows as you breathe in and settles as you breathe out, for five minutes.</p><ul id="pats"></ul></div>
+  <div><h2>Breathe with it</h2><p>Pick a rhythm. The light in the scene grows as you breathe in and settles as you breathe out, for five minutes.</p><ul id="pats"></ul></div>
   <div><h2><label for="note">Leave it for tomorrow</label></h2><p>Write down whatever is keeping you up. It will be waiting when your alarm rings.</p><textarea id="note" placeholder="Call the bank, finish the lab report…"></textarea></div>
 </div></section>
 
 <style>
 #wake{background:var(--field)}
 #wake .in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:44px clamp(32px,7vw,100px)}
-#at{font:400 clamp(52px,8vw,88px)/1 "Tenor Sans",Optima,serif;background:none;border:0;padding:0;margin:20px 0 22px -2px;width:auto;max-width:100%;display:block}
+#at{font:400 clamp(52px,8vw,88px)/1 var(--disp);background:none;border:0;padding:0;margin:20px 0 22px -2px;width:auto;max-width:100%;display:block}
 #at::-webkit-calendar-picker-indicator{opacity:.6;width:26px;height:26px}
 #wake .f{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px;max-width:460px}#wake .f label{font-size:14.5px;color:#e0cac4}#wake select{background:#3b242d;border-color:#8f6d74;margin-top:6px}
 #cyc li{border-top:1px solid #7a5861}#cyc li:last-child{border-bottom:1px solid #7a5861}
@@ -173,13 +186,13 @@ footer{padding:34px var(--g) 120px}footer .in{display:flex;flex-wrap:wrap;gap:10
   <div><h3>If you go to bed now</h3><p class="soft" style="margin-bottom:20px">Waking between sleep cycles can feel easier. These times allow 15 minutes to fall asleep and about 90 minutes a cycle, though cycles vary. Most adults need seven hours or more.</p><ul id="cyc"></ul></div>
 </div></section>
 <section id="install" hidden><div class="in"><div><h3>Keep Nidra close</h3><p class="soft" id="instTxt">Install it as an app, with its own window and icon.</p></div><button class="btn main" id="instBtn" type="button">Install app</button></div></section>
-<footer><div class="in"><span>Keep it just loud enough to soften the room.</span><span id="keys">Space plays and pauses, D dims the screen, T changes the theme.</span></div></footer>
+<footer><div class="in"><span>Keep it just loud enough to soften the room.</span><span id="keys">Space plays and pauses, D dims the screen, T changes the scene, C the colours.</span></div></footer>
 
 <style>
 #dock{position:fixed;left:0;right:0;bottom:0;z-index:5;background:#2d1c25f5;border-top:1px solid #573e48;padding:8px var(--g) max(8px,env(safe-area-inset-bottom));transform:translateY(105%);visibility:hidden;transition:transform .45s,visibility .45s}
 #dock.up{transform:none;visibility:visible}#dock .in{display:flex;align-items:center;gap:16px}
 #dPlay{width:48px;height:48px;border-radius:50%;background:var(--shell);color:#2a1a21;display:grid;place-items:center;flex:none}#dPlay svg{width:18px}
-#dTxt{flex:1}#dTxt b{display:block;font:400 18px/1.25 "Tenor Sans",serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#dTxt small{font-size:14px;color:var(--soft);font-variant-numeric:tabular-nums}
+#dTxt{flex:1}#dTxt b{display:block;font:400 18px/1.25 var(--disp);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#dTxt small{font-size:14px;color:var(--soft);font-variant-numeric:tabular-nums}
 #dock input{width:150px}@media(max-width:700px){#dock label{display:none}}
 #toast{line-height:1.4;position:fixed;left:50%;bottom:92px;transform:translateX(-50%);z-index:9;background:var(--ink);color:#2a1a21;border-radius:24px;padding:6px 8px 6px 20px;display:flex;gap:10px;align-items:center;width:max-content;max-width:calc(100vw - 32px);min-height:48px}
 #toast button{min-height:40px;padding:0 14px;font-weight:500;text-decoration:underline;text-underline-offset:3px}#toast span{padding:4px 0;margin-right:12px}
@@ -187,8 +200,9 @@ dialog{background:#35222b;color:var(--ink);border:1px solid #6a4e57;border-radiu
 dialog h3{font-size:25px;margin-bottom:18px}dialog .row{margin-top:22px;justify-content:flex-end}dialog label{font-size:14.5px;color:var(--soft);display:block;margin-bottom:14px}dialog label>*{margin-top:6px;color:var(--ink);font-size:16px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 #dLook{width:min(760px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;padding:clamp(18px,4vw,28px)}#dLook::backdrop{background:#120b0e73}#dLook h3+p{font-size:14.5px;color:var(--soft);margin:-8px 0 18px}
-#looks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 14px}#looks button{width:100%;display:block}#looks canvas{display:block;width:100%;aspect-ratio:8/5;border-radius:4px}#looks [aria-pressed=true] canvas{box-shadow:0 0 0 2px #35222b,0 0 0 4px var(--shell)}#looks span{display:block;margin-top:9px;font:400 17px/1.2 "Tenor Sans",serif}#looks [aria-pressed=true] span{color:var(--shell)}
-@media(max-width:520px){#looks{gap:12px 10px}#looks span{font-size:14.5px}}
+#looks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 14px;align-items:start}#looks button{width:100%;display:block}#looks canvas{display:block;width:100%;aspect-ratio:8/5;border-radius:4px}#looks small{display:block;font-size:14px;color:var(--soft);margin-top:2px}
+#dLook h4{font:400 19px/1.2 var(--disp);margin:26px 0 12px}#pals{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px 8px}#pals button{display:block;width:100%;text-align:center;font-size:14px;line-height:1.3;min-height:44px}#pals i{display:block;height:44px;border-radius:6px;margin-bottom:6px}#pals [aria-pressed=true] i{box-shadow:0 0 0 2px #35222b,0 0 0 4px var(--shell)}#pals [aria-pressed=true]{color:var(--shell)}#hueRow{margin-top:14px;display:block}#hue::-webkit-slider-runnable-track{height:10px;border-radius:5px;background:linear-gradient(90deg in oklch longer hue,oklch(.6 .09 0),oklch(.6 .09 360))}#hue::-moz-range-track{height:10px;border-radius:5px;background:linear-gradient(90deg in oklch longer hue,oklch(.6 .09 0),oklch(.6 .09 360))}#hue::-webkit-slider-thumb{margin-top:-5px;width:20px;height:20px}#looks [aria-pressed=true] canvas{box-shadow:0 0 0 2px #35222b,0 0 0 4px var(--shell)}#looks span{display:block;margin-top:9px;font:400 17px/1.2 var(--disp)}#looks [aria-pressed=true] span{color:var(--shell)}
+@media(max-width:520px){#looks{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}#pals{grid-template-columns:repeat(4,minmax(0,1fr))}#pals button{font-size:13px}}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.7s}
 #breath,#sitting{position:absolute!important;left:0;right:0;bottom:0;padding:0 16px clamp(40px,9vh,90px);text-align:center}
 #breath .t,#sitting .t{font-size:clamp(34px,5vw,50px)}#sitting .row{justify-content:center}#breath p,#sitting p{margin:8px 0 24px;color:#d9c3bf;font-variant-numeric:tabular-nums}
@@ -204,8 +218,8 @@ dialog h3{font-size:25px;margin-bottom:18px}dialog .row{margin-top:22px;justify-
 <div id="toast" role="status" hidden><span></span><button type="button">Undo</button></div>
 <dialog id="dTimer"><form method="dialog"><h3>Sleep timer</h3><div class="two"><label>Hours<input id="tH" type="number" min="0" max="12" inputmode="numeric"></label><label>Minutes<input id="tM" type="number" min="0" max="59" inputmode="numeric"></label></div><label>Fade out over<select id="tF"><option value="1">the last minute</option><option value="5">the last 5 minutes</option><option value="10">the last 10 minutes</option><option value="20">the last 20 minutes</option></select></label><label>Dim the screen by itself<select id="tD"><option value="0">Never</option><option value="1">1 minute after I press play</option><option value="5">5 minutes after I press play</option></select></label><div class="row"><button class="btn" value="no" formnovalidate>Cancel</button><button class="btn main" value="ok">Set timer</button></div></form></dialog>
 <dialog id="dSave"><form method="dialog"><h3>Save this mix</h3><label>Name<input id="mName" type="text" maxlength="40" autocomplete="off"></label><div class="row"><button class="btn" value="no">Cancel</button><button class="btn main" value="ok">Save mix</button></div></form></dialog>
-<dialog id="dLook" aria-labelledby="lookT"><h3 id="lookT">Theme</h3><p>Tap one to try it. Warmer themes give off less blue light at night.</p><div id="looks"></div><div class="row"><button class="btn main" id="lookOff" type="button">Done</button></div></dialog>
-<div id="night" hidden role="dialog" aria-label="Dimmed screen"><div id="nBox"><div class="t" id="nClock"></div><p id="nSub"></p></div><div class="row" id="nCtl"><button class="btn" id="nPlay" type="button">Pause</button><button class="btn" id="nMore" type="button">+15 min</button><button class="btn" id="nOff" type="button">Back to the lake</button></div></div>
+<dialog id="dLook" aria-labelledby="lookT"><h3 id="lookT">Theme</h3><p>Each scene has its own lettering, shapes and way of keeping time.</p><div id="looks"></div><h4>Colour palette</h4><div id="pals"></div><label id="hueRow">Your own colour<input id="hue" type="range" min="0" max="359"></label><div class="row"><button class="btn main" id="lookOff" type="button">Done</button></div></dialog>
+<div id="night" hidden role="dialog" aria-label="Dimmed screen"><div id="nBox"><div class="t" id="nClock"></div><p id="nSub"></p></div><div class="row" id="nCtl"><button class="btn" id="nPlay" type="button">Pause</button><button class="btn" id="nMore" type="button">+15 min</button><button class="btn" id="nOff" type="button">Light the screen</button></div></div>
 <div id="ring" hidden role="alertdialog" aria-label="Alarm"><div><h2 id="rHi">Good morning</h2><div class="t" id="rTime"></div><p id="rLab" style="margin-top:22px;font-size:14.5px">You left this for today</p><div id="rNote"></div><div class="row"><button class="btn" id="snooze" type="button">Snooze 9 minutes</button><button class="btn main" id="rOff" type="button">I'm awake</button></div></div></div>
 
 <script>
@@ -232,8 +246,9 @@ const SITS=[['Morning sit',{birds:46,tanpura:40,stream:24},'birds'],['Om',{om:62
 const PATS=[['Four, seven, eight','In 4, hold 7, out 8',[4,7,8,0]],['Even','In 5, out 5',[5,0,5,0]],['Long exhale','In 4, out 6',[4,0,6,0]],['Box','In 4, hold 4, out 4, hold 4',[4,4,4,4]]];
 
 /* ---------- memory ---------- */
-const KEY='nidra1',S={lv:{...NIGHTS[0][1]},mem:{},name:NIGHTS[0][0],vol:70,tone:85,drift:true,timer:45,fade:5,dim:0,mixes:[],own:[],at:'06:30',armed:0,aSnd:'wakeBells',aRise:2,note:'',zMin:10,zMix:'Morning sit',zBell:'bellBowl',zEvery:0,sits:[],theme:'Mulberry'};
+const KEY='nidra1',S={lv:{...NIGHTS[0][1]},mem:{},name:NIGHTS[0][0],vol:70,tone:85,drift:true,timer:45,fade:5,dim:0,mixes:[],own:[],at:'06:30',armed:0,aSnd:'wakeBells',aRise:2,note:'',zMin:10,zMix:'Morning sit',zBell:'bellBowl',zEvery:0,sits:[],theme:'Mulberry',world:'lake',hue:200};
 try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+if(!SCENES.some(x=>x[0]==S.world))S.world='lake';
 let saveT;const save=()=>{clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}},150)};
 const nm=id=>NAME[id]||(S.own.find(o=>o.id==id)||{}).name||'Your audio';
 
@@ -322,12 +337,12 @@ $('groups').onclick=e=>{const k=e.target.closest('[data-k]'),x=e.target.closest(
 $('groups').oninput=e=>{const id=e.target.dataset.r;if(id)setLevel(id,+e.target.value)};
 const list=lv=>{const s=Object.keys(lv).sort((a,b)=>lv[b]-lv[a]).map(nm);return s.map((x,i)=>i&&!/^[A-Z]{2}/.test(x)?x[0].toLowerCase()+x.slice(1):x).join(', ')};
 function nights(){const all=[...S.mixes.map((m,i)=>[m.name,m.lv,i]),...NIGHTS];
-  $('grid').innerHTML=all.map(([n,lv,i],k)=>`<li><button class="n" type="button" data-n="${k}"><canvas width="480" height="360" aria-hidden="true"></canvas><span class="t">${esc(n)}</span><small>${esc(list(lv))}</small></button>${i>=0?`<button class="x" type="button" data-d="${i}" aria-label="Delete ${esc(n)}">×</button>`:''}</li>`).join('');
+  $('grid').innerHTML=all.map(([n,lv,i],k)=>`<li><button class="n" type="button" data-n="${k}"><span class="p"><canvas width="480" height="360" aria-hidden="true"></canvas></span><span class="t">${esc(n)}</span><small>${esc(list(lv))}</small></button>${i>=0?`<button class="x" type="button" data-d="${i}" aria-label="Delete ${esc(n)}">×</button>`:''}</li>`).join('');
   $('grid').querySelectorAll('canvas').forEach((c,k)=>{scene(c,480,360,{cam:camOf(all[k][1])}).draw(17+k*5,all[k][1],1,1,1)});sitOpts();
   $('grid').onclick=e=>{const d=e.target.closest('[data-d]'),n=e.target.closest('[data-n]');
     if(d){const i=+d.dataset.d,m=S.mixes.splice(i,1)[0];save();nights();show();toast('Deleted '+m.name+'.',()=>{S.mixes.splice(i,0,m);save();nights();show()})}
     else if(n){const[a,b]=all[+n.dataset.n];setMix(a,b);if(!playing)play()}};show()}
-function moods(){$('moods').innerHTML=SITS.map(([n,lv],k)=>`<li><button class="n" type="button" data-n="${k}"><canvas width="480" height="360" aria-hidden="true"></canvas><span class="t">${n}</span><small>${esc(list(lv))}</small></button></li>`).join('');
+function moods(){$('moods').innerHTML=SITS.map(([n,lv],k)=>`<li><button class="n" type="button" data-n="${k}"><span class="p"><canvas width="480" height="360" aria-hidden="true"></canvas></span><span class="t">${n}</span><small>${esc(list(lv))}</small></button></li>`).join('');
   $('moods').querySelectorAll('canvas').forEach((c,k)=>{const[,lv,cam]=SITS[k];scene(c,480,360,{cam:cam||camOf(lv)}).draw(23+k*5,lv,1,1,1)});
   $('moods').onclick=e=>{const b=e.target.closest('[data-n]');if(!b)return;const[n,lv]=SITS[+b.dataset.n];S.zMix=n;sitOpts();setMix(n,lv);if(!playing)play()}}
 function toast(t,fn){const e=$('toast');e.firstChild.textContent=t;undo=fn;e.lastChild.hidden=!fn;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,fn||t.length>60?8000:4500)}
@@ -428,7 +443,7 @@ function dim(on){if(on==dimmed)return;dimmed=on;$('night').hidden=!on;cover();do
 const stir=()=>{$('night').classList.add('awake');clearTimeout(nT);nT=setTimeout(()=>$('night').classList.remove('awake'),4500)};
 $('dimOn').onclick=()=>dim(true);$('nOff').onclick=e=>{e.stopPropagation();dim(false)};for(const x of['pointermove','pointerdown','focusin'])$('night').addEventListener(x,stir);
 document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||document.querySelector('dialog[open]')||/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)&&e.target.type!='range')return;
-  if(e.key=='Escape'){if(dimmed)dim(false);else if(br)brOff()}else if(!$('ring').hidden)return;else if(e.key==' '&&(e.target.tagName!='BUTTON'||dimmed)){e.preventDefault();toggle()}else if(e.key=='d'||e.key=='D')dim(!dimmed);else if((e.key=='t'||e.key=='T')&&!dimmed)setTheme(THEMES[(THEMES.findIndex(x=>x[0]==S.theme)+1)%THEMES.length][0])});
+  if(e.key=='Escape'){if(dimmed)dim(false);else if(br)brOff()}else if(!$('ring').hidden)return;else if(e.key==' '&&(e.target.tagName!='BUTTON'||dimmed)){e.preventDefault();toggle()}else if(e.key=='d'||e.key=='D')dim(!dimmed);else if((e.key=='c'||e.key=='C')&&!dimmed)setTheme(THEMES[(THEMES.findIndex(x=>x[0]==S.theme)+1)%THEMES.length][0]);else if((e.key=='t'||e.key=='T')&&!dimmed)setWorld(SCENES[(SCENES.findIndex(x=>x[0]==S.world)+1)%SCENES.length][0])});
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&dimmed)dim(false)});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){awake();if(ctx&&(playing&&!(sit&&sit.paused)||S.armed))ctx.resume();tick();kick()}});
 if('mediaSession'in navigator)for(const[a,f]of[['play',()=>sit?sit.paused&&sitToggle():play()],['pause',()=>sit?!sit.paused&&!sit.done&&sitToggle():pause()],['stop',()=>sit?sitClose():pause()]])try{navigator.mediaSession.setActionHandler(a,f)}catch(e){}
@@ -442,7 +457,7 @@ try{const w=new Worker(URL.createObjectURL(new Blob(['setInterval(()=>postMessag
 
 /*SCENE*/
 const cv=$('scene');let big,cw,ch,cs,vis=true,looping=false,last=0,kk=.5,st=20,mf=1;
-function size(){const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,1.6),c=getComputedStyle($('name')),sh=clamp($('ctl').getBoundingClientRect().top-r.top-parseFloat(getComputedStyle($('ctl')).marginTop)-parseFloat(c.fontSize)*1.1-46,r.height*.42,r.height*.72);if(!r.width||r.width==cw&&r.height==ch&&Math.abs(sh-cs)<3)return;cw=r.width;ch=r.height;cs=sh;cv.width=Math.round(cw*d);cv.height=Math.round(ch*d);big=scene(cv,cw,ch,{shore:cs});paint(performance.now())}
+function size(){const r=cv.getBoundingClientRect(),side=innerWidth>=900&&(S.world=='seat'||S.world=='zen'),d=Math.min(devicePixelRatio||1,1.6),c=getComputedStyle($('name')),sh=clamp($('ctl').getBoundingClientRect().top-r.top-parseFloat(getComputedStyle($('ctl')).marginTop)-parseFloat(c.fontSize)*1.1-46,r.height*.42,r.height*.72);if(!r.width||r.width==cw&&r.height==ch&&Math.abs(sh-cs)<3)return;cw=r.width;ch=r.height;cs=sh;cv.width=Math.round(cw*d);cv.height=Math.round(ch*d);big=scene(cv,cw,ch,{shore:cs,side});paint(performance.now())}
 function paint(now){const dt=Math.min(.1,(now-last)/1000);last=now;if(!still)st+=dt;kk+=((playing?1:.55)-kk)*Math.min(1,dt*1.2);const want=sit?clamp(Math.max(0,sitAt())/sit.dur,.04,1):S.timer&&!br?clamp(left()/total,0,1):1;mf+=(want-mf)*(still?1:Math.min(1,dt*2.5));big.draw(st,sit?{...S.lv,_sit:1}:S.lv,mf,breathe(now),still?1:kk)}
 function loop(now){if(document.hidden||!vis||dimmed||still&&!br){looping=false;return}if(now-last>31)paint(now);requestAnimationFrame(loop)}
 function kick(){if(!big)return;if(still&&!br)paint(performance.now());else if(!looping){looping=true;last=performance.now();requestAnimationFrame(loop)}}
@@ -451,11 +466,16 @@ const io=new IntersectionObserver(e=>{vis=e[0].isIntersecting;kick()});io.observ
 const io2=new IntersectionObserver(e=>$('dock').classList.toggle('up',!e[0].isIntersecting));io2.observe($('ctl'));
 
 /* ---------- themes ---------- */
-function looks(){const now=S.theme,t=st||20;$('looks').innerHTML=THEMES.map(([n])=>`<button type="button" data-t="${n}"><canvas width="336" height="210" aria-hidden="true"></canvas><span>${n}</span></button>`).join('');
-  $('looks').querySelectorAll('canvas').forEach((c,i)=>{useRamp(THEMES[i][0]);makeSky();scene(c,480,300,{cam:'wide'}).draw(t,S.lv,1,1,1)});useRamp(now);makeSky();lookOn()}
-const lookOn=()=>{for(const b of $('looks').children)b.setAttribute('aria-pressed',b.dataset.t==S.theme)};
-function setTheme(n){if(n==S.theme)return;const go=()=>{S.theme=n;useRamp(n);makeSky();paintPage();cw=0;size();moods();nights();lookOn();save()};if(document.startViewTransition&&!still&&!document.hidden)document.startViewTransition(go);else go()}
-$('look').onclick=()=>{looks();$('dLook').showModal()};$('lookOff').onclick=()=>$('dLook').close();$('looks').onclick=e=>{const b=e.target.closest('[data-t]');b&&setTheme(b.dataset.t)};$('dLook').onclick=e=>{if(e.target==$('dLook'))$('dLook').close()};
+const recolour=()=>{useRamp(S.theme,S.hue);makeSky()};
+function looks(){const t=st||20;$('looks').innerHTML=SCENES.map(([w,n,d])=>`<button type="button" data-w="${w}"><canvas width="448" height="280" aria-hidden="true"></canvas><span>${n}</span><small>${d}</small></button>`).join('');
+  $('looks').querySelectorAll('canvas').forEach((c,i)=>{useRamp(SCENES[i][3]);makeSky();scene(c,480,300,{cam:'wide',world:SCENES[i][0]}).draw(t,S.lv,.97,1,1)});
+  $('pals').innerHTML=[...THEMES.map(x=>x[0]),'Custom'].map(n=>{useRamp(n,S.hue);return`<button type="button" data-t="${n}"><i style="background:linear-gradient(160deg,${C('#20131b')} 8%,${C('#4a2f3a')} 38%,${C('#a5736f')} 72%,${C('#f0d6c8')})"></i>${n}</button>`}).join('');recolour();lookOn()}
+const lookOn=()=>{for(const b of $('looks').children)b.setAttribute('aria-pressed',b.dataset.w==S.world);for(const b of $('pals').children)b.setAttribute('aria-pressed',b.dataset.t==S.theme);$('hueRow').hidden=S.theme!='Custom';$('hue').value=S.hue};
+const repaint=()=>{recolour();dress(S.world);paintPage();cw=0;size();moods();nights();lookOn();save()},fade=go=>{if(document.startViewTransition&&!still&&!document.hidden)document.startViewTransition(go);else go()};
+function setTheme(n){if(n!=S.theme)fade(()=>{S.theme=n;repaint()})}
+function setWorld(w){if(w!=S.world)fade(()=>{S.world=w;S.theme=SCENES.find(x=>x[0]==w)[3];repaint()})}
+$('pals').onclick=e=>{const b=e.target.closest('[data-t]');b&&setTheme(b.dataset.t)};let hueT;$('hue').oninput=e=>{S.hue=+e.target.value;useRamp(S.theme,S.hue);paintPage();clearTimeout(hueT);hueT=setTimeout(()=>{repaint();const i=$('pals').lastChild.firstChild;i.style.background=`linear-gradient(160deg,${C('#20131b')} 8%,${C('#4a2f3a')} 38%,${C('#a5736f')} 72%,${C('#f0d6c8')})`},180)};
+$('look').onclick=()=>{looks();$('dLook').showModal()};$('lookOff').onclick=()=>$('dLook').close();$('looks').onclick=e=>{const b=e.target.closest('[data-w]');b&&setWorld(b.dataset.w)};$('dLook').onclick=e=>{if(e.target==$('dLook'))$('dLook').close()};
 
 groups();moods();nights();cycles();size();show();
 if(S.armed){if(S.armed<Date.now()-600000)S.armed=0;else{toast('Your alarm is still set. Tap anywhere so it can sound.');addEventListener('pointerdown',()=>{wake();sound(S.aSnd)},{once:true})}show()}
