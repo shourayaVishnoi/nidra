@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Nidra</title>
+<meta name="claude:search" content="A sleep and meditation sound app with a moonlit lake that shows whatever is playing. Mix forty sounds such as white noise, rain, ocean, Om, tanpura and singing bowls, start ready-made nights, sit timed meditations with bells, set a sleep timer that wanes the moon, follow a breathing guide, set a gentle alarm and choose from nine calm colour themes. Also known as a white noise app, meditation timer or sleep timer.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#21151b">
+<style>
+/*FONTS*/
+/* A warm night: mulberry ground, rose dusk, shell-coloured moonlight. No blue light. One palette in both themes. */
+:root{color-scheme:dark;--ground:#21151b;--field:#4a2f39;--line:#4b353e;--ink:#f3e6de;--soft:#c3aaa9;--shell:#eccdbb;--g:max(5vw,16px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px;scroll-behavior:smooth;background:var(--ground)}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 16px/1.55 "Albert Sans Variable",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,.t{font-family:"Tenor Sans",Optima,Candara,serif;font-weight:400;line-height:1.1;margin:0}
+h2{font-size:clamp(30px,4.2vw,44px)}h3{font-size:21px}p{margin:0}ul{list-style:none;margin:0;padding:0}
+button,input,select,textarea{font:inherit;color:inherit}button{background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
+:focus-visible{outline:2px solid var(--shell);outline-offset:4px;border-radius:4px}
+[hidden]{display:none!important}.soft{color:var(--soft)}
+.band{padding:clamp(44px,7vw,88px) var(--g)}.in{max-width:1180px;margin:auto}
+.btn{min-height:44px;padding:0 20px;border:1px solid #7b5c64;border-radius:22px;transition:background .3s,border-color .3s,color .3s}
+.btn:hover{border-color:var(--shell)}.btn[aria-pressed=true],.btn.on,.btn.main{background:var(--shell);border-color:var(--shell);color:#2a1a21}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:32px;margin:0;background:none;cursor:pointer;--v:50%}
+input[type=range]::-webkit-slider-runnable-track{height:2px;background:linear-gradient(90deg,var(--shell) var(--v),#6a4e57 var(--v))}
+input[type=range]::-moz-range-track{height:2px;background:linear-gradient(90deg,var(--shell) var(--v),#6a4e57 var(--v))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;margin-top:-7px;border-radius:50%;background:var(--shell);border:0}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--shell);border:0}
+.sw{display:inline-flex;align-items:center;gap:12px;min-height:44px}.sw i{width:52px;height:30px;border-radius:15px;border:1px solid #8d6d74;position:relative;transition:background .3s}.sw i::after{content:"";position:absolute;width:20px;height:20px;border-radius:50%;left:4px;top:4px;background:#c3aaa9;transition:transform .3s,background .3s}.sw[aria-checked=true] i{background:var(--shell);border-color:var(--shell)}.sw[aria-checked=true] i::after{transform:translateX(22px);background:#2a1a21}
+select,input[type=text],input[type=number],textarea{background:#2c1c24;border:1px solid #7b5c64;border-radius:6px;min-height:44px;padding:8px 12px;width:100%}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>
+/*THEME*/
+try{useRamp(JSON.parse(localStorage.getItem('nidra1')||'{}').theme)}catch(e){}
+paintPage();
+</script>
+</head>
+<body>
+
+<style>
+#top{position:relative;height:100vh;height:100svh;min-height:640px;max-height:980px;display:flex;flex-direction:column;justify-content:space-between;padding:0 var(--g)}
+#scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+#top>*:not(canvas){position:relative}
+header{display:flex;align-items:center;justify-content:space-between;gap:20px;height:76px}
+header .t{font-size:26px}nav{display:flex;gap:26px;align-items:center}
+nav a{color:var(--ink);text-decoration:none;line-height:44px}nav a:hover{color:var(--shell)}
+#deck{width:min(760px,100%);margin:0 auto;padding-bottom:clamp(20px,4vh,44px);text-align:center}
+#deck h1{font-size:clamp(32px,5vw,50px);text-wrap:balance}
+#what{margin-top:8px;height:1.55em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#d9c3bf}
+#ctl{display:grid;grid-template-columns:1fr 84px 1fr;align-items:center;gap:clamp(16px,4vw,36px);margin:clamp(14px,3vh,28px) auto;max-width:620px}
+#left{text-align:right}#left .t{font-size:30px;font-variant-numeric:tabular-nums;display:block}#left small{font-size:14px;color:#d9c3bf}
+#time i{font-style:normal;display:inline-block;width:.59em;text-align:center}
+#play{width:84px;height:84px;border-radius:50%;background:var(--shell);color:#2a1a21;display:grid;place-items:center;transition:transform .4s}
+#play:hover{transform:scale(1.04)}#play svg{width:28px;height:28px}
+#right{text-align:left}#right label{font-size:14px;color:#d9c3bf;display:block}#right input{max-width:190px}
+#times{display:flex;flex-wrap:wrap;justify-content:center;gap:2px}
+#times button{min-height:44px;padding:0 13px;border-radius:22px;color:#e0cdc8}#times button:hover{color:#fff}
+#times [aria-pressed=true]{background:#f3e6de24;color:#fff;box-shadow:inset 0 0 0 1px #eccdbb90}
+claude-share:not(:defined){display:none}claude-share{--claude-color:#f3e6de;--claude-background:transparent;--claude-radius:22px;--claude-height:44px}
+@media(max-width:980px){#instNav{display:none}}@media(max-width:760px){nav a:not(.keep){display:none}nav{gap:14px}nav .btn{padding:0 17px}nav .w{display:none}}
+#look{width:44px;height:44px;display:grid;place-items:center;margin:0 -8px}#look:hover{color:var(--shell)}
+@media(max-width:480px){#ctl{grid-template-columns:1fr 76px 1fr;gap:14px}#play{width:76px;height:76px}#left .t{font-size:24px}#times button{padding:0 11px}header{height:64px}}
+</style>
+<section id="top" aria-label="Player">
+  <canvas id="scene" role="img" aria-label="A moonlit lake between hills that shows the sounds you are playing"></canvas>
+  <header>
+    <span class="t">Nidra</span>
+    <nav aria-label="Page"><a href="#nights">Nights</a><a href="#sit" class="keep">Meditate</a><a href="#sounds">Sounds</a><a href="#unwind">Unwind</a><a href="#wake">Wake</a><button class="btn" id="instNav" type="button" hidden>Install app</button><button id="look" type="button" aria-label="Change theme" title="Change theme"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path fill="currentColor" d="M12 5.5a6.5 6.5 0 0 1 0 13z"/></svg></button><button class="btn" id="dimOn" type="button">Dim<span class="w"> screen</span></button><claude-share></claude-share></nav>
+  </header>
+  <div id="deck">
+    <h1 id="name" aria-live="polite">Rain at the cabin</h1>
+    <p id="what"></p>
+    <div id="ctl">
+      <div id="left"><span class="t" id="time" role="timer">45:00</span><small id="timeSub">sleep timer</small></div>
+      <button id="play" type="button" aria-label="Play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 3.5v17l14-8.5z"/></svg></button>
+      <div id="right"><label for="vol">Volume</label><input id="vol" type="range" min="0" max="100"></div>
+    </div>
+    <div id="times" role="group" aria-label="Sleep timer"></div>
+  </div>
+</section>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 20px;margin-top:34px}
+.grid li{position:relative}.grid .n{display:block;width:100%}
+.grid canvas{width:100%;aspect-ratio:4/3;display:block;border-radius:3px;margin-bottom:14px;opacity:.9;transition:opacity .5s}
+.grid .n:hover canvas,.grid .on canvas{opacity:1}.grid .on canvas{box-shadow:0 0 0 1px var(--ground),0 0 0 2px var(--shell)}
+.grid .t{display:block;font-size:20px}.grid small{display:block;color:var(--soft);font-size:14.5px;margin-top:5px}
+.grid .x{position:absolute;right:6px;top:6px;width:44px;height:44px;display:grid;place-items:center;font-size:22px;color:#fff}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 16px}}
+</style>
+<section class="band" id="nights"><div class="in">
+  <h2>Ready-made nights</h2>
+  <ul id="grid" class="grid"></ul>
+</div></section>
+
+<style>
+#sit{background:#2f1d27}#sit h2+p{margin:12px 0 0;color:var(--soft);max-width:60ch}
+#plan{border-top:1px solid #573e48;margin-top:44px;padding-top:28px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:26px clamp(32px,6vw,90px);align-items:end}
+#plan h3{margin-bottom:12px}#mins{display:flex;flex-wrap:wrap;gap:4px;margin-left:-6px}#mins button{min-height:48px;min-width:58px;padding:0 12px;border-radius:24px;text-align:center;font:400 22px "Tenor Sans",serif;color:#e0cdc8}#mins button:hover{color:#fff}#mins [aria-pressed=true]{background:var(--shell);color:#2a1a21}
+#plan .f{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}#plan label{font-size:14.5px;color:var(--soft)}#plan select{margin-top:6px;color:var(--ink);font-size:16px;background:#23161c}
+#go{min-height:60px;border-radius:30px;width:100%;font:400 21px "Tenor Sans",serif;text-align:center}#week{margin-top:12px;text-align:center;font-size:14.5px;color:var(--soft);min-height:1.55em}
+@media(max-width:820px){#plan{grid-template-columns:minmax(0,1fr)}}@media(max-width:520px){#plan .f{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="sit"><div class="in">
+  <h2>Sit for a while</h2><p>Choose a mood to hear it, then set your time. A bell opens the session and three bells close it, while the moon slowly fills.</p>
+  <ul id="moods" class="grid"></ul>
+  <div id="plan"><div><h3 id="mLab">Minutes</h3><div id="mins" role="group" aria-labelledby="mLab"></div>
+    <div class="f"><label>Sound<select id="zMix"></select></label><label>Bell<select id="zBell"><option value="bellBowl">Singing bowl</option><option value="bellTemple">Temple bell</option><option value="bellGong">Gong</option></select></label><label>Bell in between<select id="zEvery"><option value="0">None</option><option value="1">Every minute</option><option value="2">Every 2 minutes</option><option value="5">Every 5 minutes</option><option value="10">Every 10 minutes</option></select></label></div></div>
+    <div><button class="btn main" id="go" type="button">Begin</button><p id="week"></p></div></div>
+</div></section>
+
+<style>
+.head{display:flex;flex-wrap:wrap;gap:18px 30px;justify-content:space-between;align-items:end}
+#groups{columns:3;column-gap:clamp(28px,4.5vw,64px);margin-top:38px}
+.grp{break-inside:avoid;margin-bottom:38px}.grp h3{padding-bottom:10px;border-bottom:1px solid var(--line)}
+.s{position:relative;display:grid;grid-template-columns:minmax(0,1fr);border-bottom:1px solid #38262e;padding:9px 0 7px}
+.s button.k{display:flex;gap:14px;align-items:center;min-height:30px;width:100%}
+.s .k::after{content:"";position:absolute;inset:0}.s.on .k::after{bottom:34px}.s .d button,.s .r{position:relative;z-index:1}
+.s svg{width:22px;height:22px;flex:none}.s .d{font-size:14px;color:var(--soft);padding-left:36px;height:32px;line-height:24px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.s .r{padding-left:36px;height:32px}.s:not(.on) .r,.s.on .d{display:none}.s.on button.k{color:var(--shell)}
+.s.load svg{animation:pulse 1.6s infinite ease-in-out}@keyframes pulse{50%{opacity:.3}}
+#shape{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px clamp(28px,4.5vw,64px);border-top:1px solid var(--line);padding-top:28px}@media(max-width:700px){#shape{grid-template-columns:minmax(0,1fr)}}
+#shape p{font-size:14.5px;color:var(--soft);margin:6px 0 10px}#shape h3{font-size:18px}.ends{display:flex;justify-content:space-between;font-size:14px;color:var(--soft)}
+@media(max-width:960px){#groups{columns:2}}@media(max-width:600px){#groups{columns:1}.head .row{gap:8px}.head .btn{padding:0 13px}}@media(hover:none){#keys{display:none}}
+</style>
+<section class="band" id="sounds"><div class="in">
+  <div class="head"><h2>Sounds</h2>
+    <div class="row"><button class="btn" id="mixRandom" type="button">Surprise me</button><button class="btn" id="mixClear" type="button">Clear all</button><button class="btn main" id="mixSave" type="button">Save this mix</button></div></div>
+  <div id="groups"></div><div id="shape">
+    <div><h3><label for="tone">Tone</label></h3><p>Soften the top end if a sound feels sharp.</p><input id="tone" type="range" min="0" max="100"><div class="ends"><span>Softer</span><span>Brighter</span></div></div>
+    <div><h3>Drift</h3><p>Levels rise and fall very slowly, the way weather does.</p><button class="sw" id="drift" type="button" role="switch" aria-checked="true" aria-label="Drift"><i></i><span>On</span></button></div>
+    <div><h3>Your own audio</h3><p>Add a recording or a track. It stays on this device.</p><button class="btn" id="ownAdd" type="button">Add an audio file</button><input id="ownFile" type="file" accept="audio/*" hidden></div>
+  </div>
+</div></section>
+
+<style>
+#unwind{background:#2d1c25}
+#unwind .in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px clamp(32px,7vw,100px)}
+#unwind h2+p{margin:12px 0 22px;color:var(--soft);max-width:44ch}
+#pats li{border-top:1px solid #573e48}#pats li:last-child{border-bottom:1px solid #573e48}
+#pats button{display:flex;width:100%;justify-content:space-between;align-items:center;gap:16px;min-height:62px}
+#pats button:hover .t{color:var(--shell)}#pats .t{font-size:20px}#pats small{font-size:14.5px;color:var(--soft);text-align:right}
+#note{min-height:212px;resize:vertical;line-height:1.7;background:#23161c;padding:16px 18px;display:block}
+@media(max-width:760px){#unwind .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="unwind"><div class="in">
+  <div><h2>Breathe with the moon</h2><p>Pick a rhythm. The moon grows as you breathe in and settles as you breathe out, for five minutes.</p><ul id="pats"></ul></div>
+  <div><h2><label for="note">Leave it for tomorrow</label></h2><p>Write down whatever is keeping you up. It will be waiting when your alarm rings.</p><textarea id="note" placeholder="Call the bank, finish the lab report…"></textarea></div>
+</div></section>
+
+<style>
+#wake{background:var(--field)}
+#wake .in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:44px clamp(32px,7vw,100px)}
+#at{font:400 clamp(52px,8vw,88px)/1 "Tenor Sans",Optima,serif;background:none;border:0;padding:0;margin:20px 0 22px -2px;width:auto;max-width:100%;display:block}
+#at::-webkit-calendar-picker-indicator{opacity:.6;width:26px;height:26px}
+#wake .f{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px;max-width:460px}#wake .f label{font-size:14.5px;color:#e0cac4}#wake select{background:#3b242d;border-color:#8f6d74;margin-top:6px}
+#cyc li{border-top:1px solid #7a5861}#cyc li:last-child{border-bottom:1px solid #7a5861}
+#cyc button{display:flex;width:100%;justify-content:space-between;align-items:center;min-height:72px;gap:16px}#cyc .t{font-size:28px}#cyc button:hover .t{color:var(--shell)}
+#wake .soft{color:#e0cac4}#wake h3{margin-bottom:8px}.fine{font-size:14.5px;margin-top:18px;max-width:56ch}
+#install{padding:34px var(--g);border-bottom:1px solid var(--line)}#install .in{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:center}#install h3{margin-bottom:6px}
+footer{padding:34px var(--g) 120px}footer .in{display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;font-size:14.5px;color:var(--soft)}
+@media(max-width:760px){#wake .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="wake"><div class="in">
+  <div><h2>Wake gently</h2>
+    <input id="at" type="time" aria-label="Wake time" value="06:30">
+    <div class="row"><button class="btn" id="arm" type="button" aria-pressed="false">Set alarm</button><button class="btn" id="try" type="button">Hear it</button><span id="armSub" class="soft" aria-live="polite"></span></div>
+    <div class="f"><label>Wake sound<select id="aSnd"><option value="wakeBells">Soft bells</option><option value="wakeBirds">Dawn birds</option><option value="wakeDawn">Slow sunrise</option></select></label>
+    <label>Rises over<select id="aRise"><option value="0.5">30 seconds</option><option value="2">2 minutes</option><option value="5">5 minutes</option></select></label></div>
+    <p class="fine soft">The alarm rings only while this page stays open, with the device awake and its volume up. For anything you can't miss, set your phone's alarm too.</p></div>
+  <div><h3>If you go to bed now</h3><p class="soft" style="margin-bottom:20px">Waking between sleep cycles can feel easier. These times allow 15 minutes to fall asleep and about 90 minutes a cycle, though cycles vary. Most adults need seven hours or more.</p><ul id="cyc"></ul></div>
+</div></section>
+<section id="install" hidden><div class="in"><div><h3>Keep Nidra close</h3><p class="soft" id="instTxt">Install it as an app, with its own window and icon.</p></div><button class="btn main" id="instBtn" type="button">Install app</button></div></section>
+<footer><div class="in"><span>Keep it just loud enough to soften the room.</span><span id="keys">Space plays and pauses, D dims the screen, T changes the theme.</span></div></footer>
+
+<style>
+#dock{position:fixed;left:0;right:0;bottom:0;z-index:5;background:#2d1c25f5;border-top:1px solid #573e48;padding:8px var(--g) max(8px,env(safe-area-inset-bottom));transform:translateY(105%);visibility:hidden;transition:transform .45s,visibility .45s}
+#dock.up{transform:none;visibility:visible}#dock .in{display:flex;align-items:center;gap:16px}
+#dPlay{width:48px;height:48px;border-radius:50%;background:var(--shell);color:#2a1a21;display:grid;place-items:center;flex:none}#dPlay svg{width:18px}
+#dTxt{flex:1}#dTxt b{display:block;font:400 18px/1.25 "Tenor Sans",serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#dTxt small{font-size:14px;color:var(--soft);font-variant-numeric:tabular-nums}
+#dock input{width:150px}@media(max-width:700px){#dock label{display:none}}
+#toast{line-height:1.4;position:fixed;left:50%;bottom:92px;transform:translateX(-50%);z-index:9;background:var(--ink);color:#2a1a21;border-radius:24px;padding:6px 8px 6px 20px;display:flex;gap:10px;align-items:center;width:max-content;max-width:calc(100vw - 32px);min-height:48px}
+#toast button{min-height:40px;padding:0 14px;font-weight:500;text-decoration:underline;text-underline-offset:3px}#toast span{padding:4px 0;margin-right:12px}
+dialog{background:#35222b;color:var(--ink);border:1px solid #6a4e57;border-radius:8px;padding:28px;width:min(400px,calc(100vw - 32px))}dialog::backdrop{background:#120b0ecc}
+dialog h3{font-size:25px;margin-bottom:18px}dialog .row{margin-top:22px;justify-content:flex-end}dialog label{font-size:14.5px;color:var(--soft);display:block;margin-bottom:14px}dialog label>*{margin-top:6px;color:var(--ink);font-size:16px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#dLook{width:min(760px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;padding:clamp(18px,4vw,28px)}#dLook::backdrop{background:#120b0e73}#dLook h3+p{font-size:14.5px;color:var(--soft);margin:-8px 0 18px}
+#looks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 14px}#looks button{width:100%;display:block}#looks canvas{display:block;width:100%;aspect-ratio:8/5;border-radius:4px}#looks [aria-pressed=true] canvas{box-shadow:0 0 0 2px #35222b,0 0 0 4px var(--shell)}#looks span{display:block;margin-top:9px;font:400 17px/1.2 "Tenor Sans",serif}#looks [aria-pressed=true] span{color:var(--shell)}
+@media(max-width:520px){#looks{gap:12px 10px}#looks span{font-size:14.5px}}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.7s}
+#breath,#sitting{position:absolute!important;left:0;right:0;bottom:0;padding:0 16px clamp(40px,9vh,90px);text-align:center}
+#breath .t,#sitting .t{font-size:clamp(34px,5vw,50px)}#sitting .row{justify-content:center}#breath p,#sitting p{margin:8px 0 24px;color:#d9c3bf;font-variant-numeric:tabular-nums}
+#top.br header,#top.br #deck{visibility:hidden}
+#night{position:fixed;inset:0;z-index:20;background:#080405;color:#8a6a6c;display:grid;place-items:center;text-align:center;cursor:none}
+#night.awake{cursor:auto}#nBox{transition:transform 6s ease-in-out}#nClock{font-size:clamp(72px,20vw,200px);font-variant-numeric:tabular-nums;color:#785a5d}
+#nSub{margin-top:14px;font-size:17px;min-height:1.6em}#nCtl{position:absolute;bottom:max(6vh,24px);left:0;right:0;justify-content:center;opacity:0;pointer-events:none;transition:opacity .5s}#night.awake #nCtl{opacity:1;pointer-events:auto}
+#nCtl .btn{border-color:#5a4246;color:#b49293}
+#ring{position:fixed;inset:0;z-index:30;background:linear-gradient(#b98078,#f0cdb4 75%);color:#33191f;display:grid;place-items:center;text-align:center;padding:24px;overflow:auto}
+#ring .t{font-size:clamp(64px,16vw,150px)}#ring h2{margin-bottom:6px}#ring .row{justify-content:center;margin-top:30px}#ring .btn{border-color:#33191f}#ring .main{background:#33191f;color:#fbe9df}#rNote{white-space:pre-wrap;width:fit-content;max-width:min(46ch,100%);margin:6px auto 0;text-align:left;font-size:17px;overflow-wrap:anywhere}
+</style>
+<div id="dock"><div class="in"><button id="dPlay" type="button" aria-label="Play"></button><div id="dTxt"><b id="dName"></b><small id="dTime"></small></div><label><span class="soft" style="font-size:14px">Volume</span> <input id="dVol" type="range" min="0" max="100" aria-label="Volume" style="vertical-align:middle;margin-left:8px"></label><button class="btn" id="dMore" type="button">+15 min</button></div></div>
+<div id="toast" role="status" hidden><span></span><button type="button">Undo</button></div>
+<dialog id="dTimer"><form method="dialog"><h3>Sleep timer</h3><div class="two"><label>Hours<input id="tH" type="number" min="0" max="12" inputmode="numeric"></label><label>Minutes<input id="tM" type="number" min="0" max="59" inputmode="numeric"></label></div><label>Fade out over<select id="tF"><option value="1">the last minute</option><option value="5">the last 5 minutes</option><option value="10">the last 10 minutes</option><option value="20">the last 20 minutes</option></select></label><label>Dim the screen by itself<select id="tD"><option value="0">Never</option><option value="1">1 minute after I press play</option><option value="5">5 minutes after I press play</option></select></label><div class="row"><button class="btn" value="no" formnovalidate>Cancel</button><button class="btn main" value="ok">Set timer</button></div></form></dialog>
+<dialog id="dSave"><form method="dialog"><h3>Save this mix</h3><label>Name<input id="mName" type="text" maxlength="40" autocomplete="off"></label><div class="row"><button class="btn" value="no">Cancel</button><button class="btn main" value="ok">Save mix</button></div></form></dialog>
+<dialog id="dLook" aria-labelledby="lookT"><h3 id="lookT">Theme</h3><p>Tap one to try it. Warmer themes give off less blue light at night.</p><div id="looks"></div><div class="row"><button class="btn main" id="lookOff" type="button">Done</button></div></dialog>
+<div id="night" hidden role="dialog" aria-label="Dimmed screen"><div id="nBox"><div class="t" id="nClock"></div><p id="nSub"></p></div><div class="row" id="nCtl"><button class="btn" id="nPlay" type="button">Pause</button><button class="btn" id="nMore" type="button">+15 min</button><button class="btn" id="nOff" type="button">Back to the lake</button></div></div>
+<div id="ring" hidden role="alertdialog" aria-label="Alarm"><div><h2 id="rHi">Good morning</h2><div class="t" id="rTime"></div><p id="rLab" style="margin-top:22px;font-size:14.5px">You left this for today</p><div id="rNote"></div><div class="row"><button class="btn" id="snooze" type="button">Snooze 9 minutes</button><button class="btn main" id="rOff" type="button">I'm awake</button></div></div></div>
+
+<script>
+/*DSP*/
+</script>
+<script>
+{
+const $=i=>document.getElementById(i),clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),TAU=Math.PI*2,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+
+/* ---------- what there is to hear ---------- */
+const GROUPS=[
+ ['Noise',[['white','White noise','Even and bright, masks voices'],['pink','Pink noise','Balanced, like steady rain'],['brown','Brown noise','Low and full'],['deep','Deep rumble','Only the lowest end'],['green','Green noise','The middle of nature'],['grey','Grey noise','Evened out for the ear']]],
+ ['Water',[['rain','Soft rain','Light and steady'],['downpour','Downpour','Heavy, close by'],['window','Rain on the window','Muffled, with drops'],['ocean','Ocean waves','One every ten seconds or so'],['stream','Stream','Small water over stones'],['falls','Waterfall','A full, constant rush']]],
+ ['On the way',[['train','Sleeper train','Rails under the bunk'],['plane','Aircraft cabin','Cruising at night']]],
+ ['Outside',[['wind','Wind','Slow gusts'],['thunder','Distant thunder','Now and then, never sharp'],['leaves','Leaves','Stirred by a breeze'],['crickets','Crickets','A warm night'],['frogs','Frogs','Across the pond'],['owl','Owl','Two, calling far apart'],['birds','Morning birds','A quiet dawn']]],
+ ['Inside',[['fire','Fireplace','Low flame and crackle'],['fan','Fan','A bedside hum'],['aircon','Air conditioner','Cool and level'],['clock','Clock','One tick a second'],['purr','Cat purring','In and out'],['heart','Heartbeat','Slow, from within']]],
+ ['Meditation',[['om','Om chant','Low voices, one long breath each'],['tanpura','Tanpura','Four strings, round and round'],['flute','Bansuri flute','Slow, wandering phrases'],['handpan','Handpan','Soft notes, unhurried'],['breath','Slow breath','Six breaths a minute']]],
+ ['Bells and bowls',[['bowls','Singing bowls','Long, slow strikes'],['crystal','Crystal bowls','Pure tones that swell'],['gong','Gong','One deep wash at a time'],['templebell','Temple bells','From across the valley'],['chimes','Wind chimes','Sparse and distant']]],
+ ['Tones',[['drone','Warm drone','A held, shifting chord'],['theta','Theta beats','Needs headphones'],['delta','Delta beats','Needs headphones']]]];
+const NAME={};GROUPS.forEach(g=>g[1].forEach(s=>NAME[s[0]]=s[1]));
+const NIGHTS=[['Rain at the cabin',{rain:60,thunder:35,fire:40}],['Low tide',{ocean:75,wind:22}],['Sleeper train',{train:65,window:32}],['Summer field',{crickets:42,frogs:24,leaves:34,owl:26}],['Deep quiet',{brown:60,deep:30}],['Night flight',{plane:72,pink:14}],['Temple courtyard',{bowls:46,chimes:26,stream:34}],['Cat at your feet',{purr:52,window:40,clock:14}]];
+const SITS=[['Morning sit',{birds:46,tanpura:40,stream:24},'birds'],['Om',{om:62,tanpura:30}],['Flute by the river',{flute:48,stream:40}],['With the tide',{breath:50,ocean:42},'shore'],['Crystal stillness',{crystal:56,drone:26}],['Evening bells',{templebell:50,wind:26,crickets:14},'mist'],['Open sky',{handpan:52,wind:24}],['Long gong',{gong:60,deep:24}]],READY=[...NIGHTS,...SITS];
+const PATS=[['Four, seven, eight','In 4, hold 7, out 8',[4,7,8,0]],['Even','In 5, out 5',[5,0,5,0]],['Long exhale','In 4, out 6',[4,0,6,0]],['Box','In 4, hold 4, out 4, hold 4',[4,4,4,4]]];
+
+/* ---------- memory ---------- */
+const KEY='nidra1',S={lv:{...NIGHTS[0][1]},mem:{},name:NIGHTS[0][0],vol:70,tone:85,drift:true,timer:45,fade:5,dim:0,mixes:[],own:[],at:'06:30',armed:0,aSnd:'wakeBells',aRise:2,note:'',zMin:10,zMix:'Morning sit',zBell:'bellBowl',zEvery:0,sits:[],theme:'Mulberry'};
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+let saveT;const save=()=>{clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}},150)};
+const nm=id=>NAME[id]||(S.own.find(o=>o.id==id)||{}).name||'Your audio';
+
+/* ---------- the machine ---------- */
+let ctx,bus,tone,driftless,playG,timG,alG,belG,quiet,playing=false,rem=S.timer*60,endAt=0,playedAt=0,suspendT;
+const V={},BUF={},WAIT={};
+const loud=()=>Math.pow(S.vol/100,1.3)*1.8,db=v=>Math.pow(v/100,1.7)*1.5;
+let worker;try{worker=new Worker(URL.createObjectURL(new Blob(['const D=('+DSP+')();onmessage=e=>{const o=D.make(e.data);postMessage(o,[o.L.buffer,o.R.buffer])}'],{type:'text/javascript'})));
+  worker.onmessage=e=>{const w=WAIT[e.data.id];if(w){delete WAIT[e.data.id];w.ok(e.data)}};worker.onerror=()=>{worker=null;for(const k in WAIT){const w=WAIT[k];delete WAIT[k];local(k).then(w.ok)}}}catch(e){worker=null}
+let here;const local=id=>new Promise(r=>setTimeout(()=>{here=here||DSP();r(here.make(id))},30));
+const order=[];
+function sound(id){if(BUF[id]){order.push(...order.splice(order.indexOf(id),1));return BUF[id]}
+  order.push(id);if(order.length>8){const k=order.findIndex(i=>!S.lv[i]&&!V[i]&&i!=id);if(k>=0)delete BUF[order.splice(k,1)[0]]}
+  return BUF[id]=worker?new Promise(ok=>{WAIT[id]={ok};worker.postMessage(id)}):local(id)}
+function boot(){if(ctx)return;
+  try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+  ctx=new(window.AudioContext||webkitAudioContext)({latencyHint:'playback'});
+  const G=v=>{const g=ctx.createGain();g.gain.value=v;return g},lim=ctx.createDynamicsCompressor();
+  lim.threshold.value=-10;lim.knee.value=8;lim.ratio.value=12;lim.attack.value=.005;lim.release.value=.4;
+  bus=G(loud());tone=ctx.createBiquadFilter();tone.type='lowpass';tone.Q.value=.5;tone.frequency.value=hz();playG=G(0);timG=G(1);alG=G(0);belG=G(loud()*1.15);belG.connect(lim);
+  bus.connect(tone).connect(playG).connect(timG).connect(lim).connect(G(.86)).connect(ctx.destination);alG.connect(lim);
+  // a silent track beside it keeps phones treating this as music, with lock-screen controls
+  const n=80000,b=new DataView(new ArrayBuffer(44+n)),w=(o,s)=>[...s].forEach((c,i)=>b.setUint8(o+i,c.charCodeAt(0)));w(0,'RIFF');b.setUint32(4,36+n,true);w(8,'WAVEfmt ');b.setUint32(16,16,true);b.setUint16(20,1,true);b.setUint16(22,1,true);b.setUint32(24,8000,true);b.setUint32(28,8000,true);b.setUint16(32,1,true);b.setUint16(34,8,true);w(36,'data');b.setUint32(40,n,true);for(let i=0;i<n;i++)b.setUint8(44+i,128);
+  quiet=new Audio(URL.createObjectURL(new Blob([b],{type:'audio/wav'})));quiet.loop=true;
+  ctx.onstatechange=()=>{if(playing&&!(sit&&sit.paused)&&ctx.state!='running'&&ctx.state!='closed')ctx.resume().catch(()=>{})}}
+const hz=()=>350*Math.pow(57,S.tone/100);
+const wake=()=>{boot();clearTimeout(suspendT);ctx.resume();quiet.play().catch(()=>{})};
+async function voice(id){
+  if(V[id])return V[id].g.gain.setTargetAtTime(db(S.lv[id]),ctx.currentTime,.12);
+  const v=V[id]={g:ctx.createGain(),d:ctx.createGain()};v.g.gain.value=0;v.d.connect(v.g).connect(bus);
+  if(id.startsWith('own')){const u=await ownUrl(id);if(V[id]!==v||!u)return;v.el=new Audio(u);v.el.loop=true;ctx.createMediaElementSource(v.el).connect(v.d);if(playing)v.el.play().catch(()=>{})}
+  else{mark(id,true);const o=await sound(id);mark(id,false);if(V[id]!==v)return;
+    if(!o.b){o.b=ctx.createBuffer(2,o.L.length,o.sr);o.b.copyToChannel(o.L,0);o.b.copyToChannel(o.R,1);o.L=o.R=null}
+    v.src=ctx.createBufferSource();v.src.buffer=o.b;v.src.loop=true;v.src.connect(v.d);v.src.start(0,Math.random()*o.b.duration)}
+  v.g.gain.setTargetAtTime(db(S.lv[id]||0),ctx.currentTime,.5)}
+function hush(id){const v=V[id];if(!v)return;delete V[id];v.g.gain.setTargetAtTime(0,ctx.currentTime,.25);setTimeout(()=>{try{v.src&&v.src.stop();v.el&&v.el.pause();v.g.disconnect()}catch(e){}},1600)}
+function sync(){if(!ctx||!playing)return;for(const id in V)if(!S.lv[id])hush(id);for(const id in S.lv)voice(id)}
+function plan(){ // the fade lives on the audio clock, so it stays smooth even when the tab sleeps
+  if(!ctx)return;const g=timG.gain,t=ctx.currentTime,v=g.value;g.cancelScheduledValues(t);g.setValueAtTime(v,t);
+  if(!T()||!playing){g.linearRampToValueAtTime(1,t+.6);if(sit&&sit.t0){const e=Math.max(t+.7,sit.t0+sit.dur+2);g.setValueAtTime(1,e);g.linearRampToValueAtTime(0,e+14)}return}
+  const r=left(),f=Math.min(S.fade*60,r*.8),s=r-f;
+  if(s>1){g.linearRampToValueAtTime(1,t+.6);g.setValueAtTime(1,t+s)}
+  g.linearRampToValueAtTime(Math.min(v<.3&&s<=1?v:1,.35),t+s+f*.5);g.linearRampToValueAtTime(0,t+r)}
+let sit=null;const T=()=>sit?0:S.timer; // a meditation sets the sleep timer aside
+const left=()=>playing&&T()?Math.max(0,(endAt-Date.now())/1000):rem;
+function play(){if(playing)return;if(!sit&&!Object.keys(S.lv).length){toast('Choose a sound first.');$('sounds').scrollIntoView({behavior:still?'auto':'smooth'});return}
+  wake();playing=true;playedAt=Date.now();if(rem<1)rem=S.timer*60;endAt=Date.now()+rem*1000;
+  timG.gain.cancelScheduledValues(0);timG.gain.value=1;sync();for(const i in V)V[i].el&&V[i].el.play().catch(()=>{});
+  const t=ctx.currentTime;playG.gain.cancelScheduledValues(t);playG.gain.setTargetAtTime(1,t,.7);plan();awake();show()}
+function pause(done){if(!playing)return;rem=done?S.timer*60:left();if(done)total=rem||1;playing=false;const t=ctx.currentTime;playG.gain.cancelScheduledValues(t);playG.gain.setTargetAtTime(0,t,done?.05:.25);
+  clearTimeout(suspendT);suspendT=setTimeout(()=>{if(playing)return;for(const id in V)hush(id);if(!S.armed&&!ringing&&!trying){ctx.suspend();quiet.pause()}},1500);awake();show()}
+const toggle=()=>sit?sitToggle():playing?pause():play();
+function setTimer(m){S.timer=m;rem=m*60;endAt=Date.now()+rem*1000;total=rem;plan();save();show()}
+function more(){if(!S.timer)return;rem=left()+900;total=Math.max(total,rem);endAt=Date.now()+rem*1000;plan();show()}
+let total=rem||1;
+
+/* ---------- mixes ---------- */
+let undo;const same=(a,b)=>{const k=Object.keys(a);return k.length==Object.keys(b).length&&k.every(i=>b[i])};
+function setMix(name,lv,msg){const old={name:S.name,lv:{...S.lv}};S.name=name;S.lv={...lv};sync();save();rows();show();
+  if(msg)toast(msg,()=>setMix(old.name,old.lv))}
+function setLevel(id,v){if(v)S.lv[id]=S.mem[id]=v;else delete S.lv[id];if(!v&&!Object.keys(S.lv).length&&playing&&!sit)pause();
+  const hit=[...S.mixes.map(m=>[m.name,m.lv]),...READY].find(m=>same(m[1],S.lv));S.name=hit?hit[0]:Object.keys(S.lv).length?'Your own mix':'A quiet lake';
+  if(v&&playing)voice(id);else if(playing)hush(id);save();row(id);show()}
+function random(){const pick=a=>a[Math.floor(Math.random()*a.length)],rn=(a,b)=>Math.round(a+Math.random()*(b-a)),m={};
+  m[pick(['rain','ocean','brown','pink','stream','falls','wind','train','window','fan','plane'])]=rn(50,72);m[pick(['thunder','fire','leaves','crickets','drone','deep','wind','frogs'])]=rn(24,44);if(Math.random()<.6)m[pick(['owl','chimes','bowls','purr','heart','clock'])]=rn(12,30);
+  setMix('A chance night',m,'New mix: '+Object.keys(m).map(i=>nm(i).toLowerCase()).join(', ')+'.')}
+
+/* ---------- your own audio, kept in this browser ---------- */
+const idb=fn=>new Promise((ok,no)=>{const r=indexedDB.open('nidra',1);r.onupgradeneeded=()=>r.result.createObjectStore('a');r.onerror=no;r.onsuccess=()=>{const q=fn(r.result.transaction('a','readwrite').objectStore('a'));q.onsuccess=()=>ok(q.result);q.onerror=no}});
+const URLS={};async function ownUrl(id){if(URLS[id])return URLS[id];try{const b=await idb(s=>s.get(id));if(b)return URLS[id]=URL.createObjectURL(b)}catch(e){}toast('That file is no longer on this device. Add it again.');return null}
+$('ownAdd').onclick=()=>$('ownFile').click();
+$('ownFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const id='own'+Date.now();URLS[id]=URL.createObjectURL(f);
+  const ok=await new Promise(r=>{const a=new Audio();a.oncanplay=()=>r(1);a.onerror=()=>r(0);a.src=URLS[id]});if(!ok)return toast('This browser can\'t play that file. Try an MP3 or WAV.');
+  S.own.push({id,name:f.name.replace(/\.[^.]+$/,'').slice(0,40)});let kept=true;try{await idb(s=>s.put(f,id))}catch(x){kept=false}
+  groups();setLevel(id,50);if(!playing)play();toast(kept?'Added to your sounds.':'Added for now. This browser won\'t keep it after you close the page.')};
+function ownDel(id){if(S.lv[id])setLevel(id,0);S.own=S.own.filter(o=>o.id!=id);S.mixes.forEach(m=>delete m.lv[id]);idb(s=>s.delete(id)).catch(()=>{});save();groups()}
+
+/* ---------- drawing the lists ---------- */
+const moon=f=>{f=clamp(f,0,1);const r=9,x=Math.abs(1-2*f)*r;return `<svg viewBox="-11 -11 22 22" aria-hidden="true"><circle r="9" fill="none" stroke="var(--c-8d6d74)"/>${f>0?`<path fill="var(--c-eccdbb)" d="M0-9A9 9 0 0 1 0 9A${x} 9 0 0 ${f>.5?1:0} 0-9"/>`:''}</svg>`};
+function groups(){const own=S.own.length?[['Yours',S.own.map(o=>[o.id,o.name,'On this device'])]]:[];
+  $('groups').innerHTML=[...GROUPS,...own].map(([g,l])=>`<div class="grp"><h3>${g}</h3><ul>${l.map(([id,n,d])=>`<li class="s" id="s-${id}"><button class="k" type="button" data-k="${id}"><span class="m"></span><span>${esc(n)}</span></button><div class="d">${esc(d)}${id.startsWith('own')?` <button type="button" data-x="${id}" style="text-decoration:underline">Remove</button>`:''}</div><div class="r"><input type="range" min="1" max="100" id="r-${id}" data-r="${id}" aria-label="${esc(n)} level"></div></li>`).join('')}</ul></div>`).join('');rows()}
+function row(id){const e=$('s-'+id);if(!e)return;const v=S.lv[id]||0;e.classList.toggle('on',!!v);e.querySelector('.k').setAttribute('aria-pressed',!!v);e.querySelector('.m').innerHTML=moon(v/100);e.querySelector('.m').style.display='flex';const r=$('r-'+id);r.value=v||50;r.style.setProperty('--v',(v||50)+'%')}
+const rows=()=>document.querySelectorAll('.s').forEach(e=>row(e.id.slice(2)));
+const mark=(id,b)=>{const e=$('s-'+id);e&&e.classList.toggle('load',b)};
+$('groups').onclick=e=>{const k=e.target.closest('[data-k]'),x=e.target.closest('[data-x]');if(x)return ownDel(x.dataset.x);if(!k)return;const id=k.dataset.k;if(S.lv[id])setLevel(id,0);else{if(id=='delta'||id=='theta')toast(nm(id)+' work only through headphones.');setLevel(id,S.mem[id]||45);if(!playing)play()}};
+$('groups').oninput=e=>{const id=e.target.dataset.r;if(id)setLevel(id,+e.target.value)};
+const list=lv=>{const s=Object.keys(lv).sort((a,b)=>lv[b]-lv[a]).map(nm);return s.map((x,i)=>i&&!/^[A-Z]{2}/.test(x)?x[0].toLowerCase()+x.slice(1):x).join(', ')};
+function nights(){const all=[...S.mixes.map((m,i)=>[m.name,m.lv,i]),...NIGHTS];
+  $('grid').innerHTML=all.map(([n,lv,i],k)=>`<li><button class="n" type="button" data-n="${k}"><canvas width="480" height="360" aria-hidden="true"></canvas><span class="t">${esc(n)}</span><small>${esc(list(lv))}</small></button>${i>=0?`<button class="x" type="button" data-d="${i}" aria-label="Delete ${esc(n)}">×</button>`:''}</li>`).join('');
+  $('grid').querySelectorAll('canvas').forEach((c,k)=>{scene(c,480,360,{cam:camOf(all[k][1])}).draw(17+k*5,all[k][1],1,1,1)});sitOpts();
+  $('grid').onclick=e=>{const d=e.target.closest('[data-d]'),n=e.target.closest('[data-n]');
+    if(d){const i=+d.dataset.d,m=S.mixes.splice(i,1)[0];save();nights();show();toast('Deleted '+m.name+'.',()=>{S.mixes.splice(i,0,m);save();nights();show()})}
+    else if(n){const[a,b]=all[+n.dataset.n];setMix(a,b);if(!playing)play()}};show()}
+function moods(){$('moods').innerHTML=SITS.map(([n,lv],k)=>`<li><button class="n" type="button" data-n="${k}"><canvas width="480" height="360" aria-hidden="true"></canvas><span class="t">${n}</span><small>${esc(list(lv))}</small></button></li>`).join('');
+  $('moods').querySelectorAll('canvas').forEach((c,k)=>{const[,lv,cam]=SITS[k];scene(c,480,360,{cam:cam||camOf(lv)}).draw(23+k*5,lv,1,1,1)});
+  $('moods').onclick=e=>{const b=e.target.closest('[data-n]');if(!b)return;const[n,lv]=SITS[+b.dataset.n];S.zMix=n;sitOpts();setMix(n,lv);if(!playing)play()}}
+function toast(t,fn){const e=$('toast');e.firstChild.textContent=t;undo=fn;e.lastChild.hidden=!fn;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,fn||t.length>60?8000:4500)}
+$('toast').lastChild.onclick=()=>{$('toast').hidden=true;undo&&undo()};
+
+/* ---------- showing the state ---------- */
+const fmt=s=>{s=Math.ceil(s);const h=Math.floor(s/3600),m=Math.floor(s%3600/60),c=String(s%60).padStart(2,'0');return h?h+':'+String(m).padStart(2,'0')+':'+c:m+':'+c};
+const clock=d=>d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
+const I={p:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 3.5v17l14-8.5z"/></svg>',s:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>'};
+const CH=[[0,'All night'],[15,'15 min'],[30,'30 min'],[45,'45 min'],[60,'1 hour'],[120,'2 hours'],[480,'8 hours']];
+$('times').innerHTML=[...CH,['c','Custom']].map(([m,l])=>`<button type="button" data-m="${m}">${l}</button>`).join('');
+const span=m=>(m>=60?Math.floor(m/60)+' h':'')+(m%60?(m>=60?' ':'')+m%60+' min':'');
+function show(){
+  const on=playing&&!(sit&&sit.paused);$('name').textContent=$('dName').textContent=S.name;$('what').textContent=list(S.lv)||'Choose a sound below to begin';
+  for(const b of[$('play'),$('dPlay')]){if(b.dataset.s!=on){b.dataset.s=on;b.innerHTML=on?I.s:I.p;b.setAttribute('aria-label',on?'Pause':'Play')}}
+  $('nPlay').textContent=on?'Pause':'Play';
+  const custom=!CH.some(c=>c[0]==S.timer);for(const b of $('times').children)b.setAttribute('aria-pressed',b.dataset.m=='c'?custom:b.dataset.m==S.timer);$('times').lastChild.textContent=custom?span(S.timer):'Custom';
+  $('dMore').hidden=$('nMore').hidden=!T();
+  document.querySelectorAll('.grid .n').forEach(b=>b.classList.toggle('on',b.querySelector('.t').textContent==S.name));
+  for(const[i,v]of[['vol',S.vol],['dVol',S.vol],['tone',S.tone]]){$(i).value=v;$(i).style.setProperty('--v',v+'%')}
+  $('drift').setAttribute('aria-checked',S.drift);$('drift').lastChild.textContent=S.drift?'On':'Off';
+  if('mediaSession'in navigator&&window.MediaMetadata){navigator.mediaSession.metadata=new MediaMetadata({title:S.name,artist:'Nidra'});navigator.mediaSession.playbackState=on?'playing':'paused'}
+  time();alarm();kick()}
+function time(){const r=left(),t=S.timer?fmt(r):'All night',sub=!S.timer?'no timer':!playing?'sleep timer':r<=S.fade*60?'fading out':'until quiet';
+  if(time.t!=t){time.t=t;$('time').innerHTML=/^\d/.test(t)?t.replace(/\d/g,'<i>$&</i>'):t}$('timeSub').textContent=sub;const zl=sit?sit.done?'Session complete':fmt(sitLeft())+' left to sit':'';$('dTime').textContent=zl||(S.timer?t+(playing?' left':' sleep timer'):'Plays all night');
+  const c=clock(new Date());$('nClock').textContent=c.replace(/\s?[ap]\.?m\.?$/i,'');$('nSub').textContent=[sit?sit.done?'Session complete':'Sitting, '+Math.ceil(sitLeft()/60)+' min left':playing?(S.timer?'Quiet in '+Math.ceil(r/60)+' min':S.name):'',S.armed?(playing?'alarm':'Alarm')+' at '+clock(new Date(S.armed)):''].filter(Boolean).join(', ');
+  const w=playing&&T()?Math.ceil(r/60)+' min, '+S.name:'Nidra';if(document.title!=w)document.title=w}
+$('times').onclick=e=>{const m=e.target.dataset.m;if(!m)return;if(m=='c'){$('tH').value=Math.floor((S.timer||45)/60);$('tM').value=(S.timer||45)%60;$('tF').value=S.fade;$('tD').value=S.dim;$('dTimer').returnValue='';$('dTimer').showModal()}else setTimer(+m)};
+$('dTimer').onclose=()=>{if($('dTimer').returnValue!='ok')return;S.fade=+$('tF').value;S.dim=+$('tD').value;const m=clamp(Math.round(+$('tH').value*60+ +$('tM').value)||0,0,780);setTimer(m);toast(m?'Timer set. Sounds stop after '+span(m)+'.':'No timer. Sounds play all night.')};
+$('mixSave').onclick=()=>{if(!Object.keys(S.lv).length)return toast('Choose a sound first, then save the mix.');$('mName').value=READY.some(n=>n[0]==S.name)||S.name=='Your own mix'||S.name=='A chance night'?'':S.name;$('dSave').returnValue='';$('dSave').showModal()};
+$('dSave').onclose=()=>{if($('dSave').returnValue!='ok')return;let n=$('mName').value.trim()||'My mix '+(S.mixes.length+1);while(READY.some(m=>m[0]==n))n+=' (mine)';const i=S.mixes.findIndex(m=>m.name==n),m={name:n,lv:{...S.lv}};i<0?S.mixes.unshift(m):S.mixes[i]=m;S.name=n;save();nights();toast('Saved. Find it first under Ready-made nights.')};
+// Enter in a dialog means its main button
+for(const d of['dTimer','dSave'])$(d).addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.tagName=='INPUT'){e.preventDefault();$(d).close('ok')}});
+$('mixRandom').onclick=random;$('mixClear').onclick=()=>{if(!Object.keys(S.lv).length)return;if(playing&&!sit)pause();setMix('A quiet lake',{},'Cleared all sounds.')};
+$('play').onclick=$('dPlay').onclick=$('nPlay').onclick=toggle;$('dMore').onclick=$('nMore').onclick=more;
+for(const i of['vol','dVol'])$(i).oninput=e=>{S.vol=+e.target.value;if(ctx){bus.gain.setTargetAtTime(loud(),ctx.currentTime,.08);belG.gain.setTargetAtTime(loud()*1.15,ctx.currentTime,.08)}for(const j of['vol','dVol']){$(j).value=S.vol;$(j).style.setProperty('--v',S.vol+'%')}save()};
+$('tone').oninput=e=>{S.tone=+e.target.value;e.target.style.setProperty('--v',S.tone+'%');if(ctx)tone.frequency.setTargetAtTime(hz(),ctx.currentTime,.1);save()};
+$('drift').onclick=()=>{S.drift=!S.drift;drift();save();show()};
+const drift=()=>{if(ctx)for(const i in V)V[i].d.gain.setTargetAtTime(S.drift?.68+Math.random()*.5:1,ctx.currentTime,S.drift?6:1)};
+
+/* ---------- breathing ---------- */
+let br=null;$('pats').innerHTML=PATS.map((p,i)=>`<li><button type="button" data-p="${i}"><span class="t">${p[0]}</span><small>${p[1]}</small></button></li>`).join('');
+{const d=document.createElement('div');d.id='breath';d.hidden=true;d.innerHTML='<div class="t" id="bW"></div><p id="bC"></p><button class="btn" id="bOff" type="button">Stop breathing guide</button>';$('top').append(d)}
+$('pats').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(sit)return toast('Finish your session first.');br={p:PATS[+b.dataset.p][2],t:performance.now()+2500};$('top').classList.add('br');$('breath').hidden=false;scrollTo({top:0,behavior:still?'auto':'smooth'});$('bOff').focus({preventScroll:true});kick();awake()};
+const brOff=()=>{br=null;$('top').classList.remove('br');$('breath').hidden=true;awake();kick()};$('bOff').onclick=brOff;
+function breathe(now){if(!br)return 1;const p=br.p,T=p[0]+p[1]+p[2]+p[3],el=(now-br.t)/1000,W=$('bW'),C=$('bC'),set=(a,b)=>{if(W.textContent!=a)W.textContent=a;if(C.textContent!=b)C.textContent=b};
+  if(el<0){set('Settle in','Let your shoulders drop');return 1}if(el>300&&el%T<.1){brOff();toast('Five minutes done. Well breathed.');return 1}
+  let t=el%T;const ease=x=>.5-.5*Math.cos(Math.PI*x),say=(w,n)=>set(w,String(Math.ceil(n)));
+  if(t<p[0]){say('Breathe in',p[0]-t);return 1+.5*ease(t/p[0])}t-=p[0];if(t<p[1]){say('Hold',p[1]-t);return 1.5}t-=p[1];if(t<p[2]){say('Breathe out',p[2]-t);return 1.5-.5*ease(t/p[2])}t-=p[2];say('Hold',p[3]-t);return 1}
+
+/* ---------- sitting: every bell is placed on the audio clock, and pausing stops that clock ---------- */
+$('mins').innerHTML=[3,5,10,15,20,30,45,60].map(m=>`<button type="button" data-z="${m}">${m}</button>`).join('');
+{const d=document.createElement('div');d.id='sitting';d.hidden=true;d.innerHTML='<div class="t" id="zT" aria-live="polite"></div><p id="zC"></p><div class="row"><button class="btn" id="zP" type="button">Pause</button><button class="btn" id="zE" type="button">End session</button></div>';$('top').append(d)}
+function sitOpts(){const o=(v,t)=>`<option value="${esc(v)}">${esc(t)}</option>`;$('zMix').innerHTML=SITS.map(m=>o(m[0],m[0])).join('')+S.mixes.map(m=>o('m:'+m.name,m.name)).join('')+o('now:','Whatever is playing now')+o('none:','Silence, only bells');$('zMix').value=S.zMix;if(!$('zMix').value)$('zMix').value=S.zMix='Morning sit';$('zBell').value=S.zBell;$('zEvery').value=S.zEvery;
+  for(const b of $('mins').children)b.setAttribute('aria-pressed',b.dataset.z==S.zMin);const w=S.sits.filter(s=>Date.now()-s[0]<6048e5),m=w.reduce((a,s)=>a+s[1],0);$('week').textContent=w.length?`Last 7 days: ${w.length} ${w.length>1?'sessions':'session'}, ${m} ${m==1?'minute':'minutes'}`:'';$('go').textContent='Begin '+S.zMin+' minutes'}
+$('mins').onclick=e=>{const z=e.target.dataset.z;if(z){S.zMin=+z;save();sitOpts()}};$('zMix').onchange=e=>{S.zMix=e.target.value;save()};$('zBell').onchange=e=>{S.zBell=e.target.value;save();wake();strike(S.zBell)};$('zEvery').onchange=e=>{S.zEvery=+e.target.value;save()};
+async function bellBuf(id){const o=await sound(id);if(!o.b){o.b=ctx.createBuffer(2,o.L.length,o.sr);o.b.copyToChannel(o.L,0);o.b.copyToChannel(o.R,1);o.L=o.R=null}return o.b}
+const ringAt=(b,t)=>{const s=ctx.createBufferSource();s.buffer=b;s.connect(belG);s.start(t);return s};
+async function strike(id){const b=await bellBuf(id);if(sit)return;ringAt(b,ctx.currentTime+.05);clearTimeout(suspendT);suspendT=setTimeout(()=>{if(!playing&&!S.armed&&!ringing&&!trying){ctx.suspend();quiet.pause()}},12000)}
+const sitAt=()=>sit&&sit.t0?ctx.currentTime-sit.t0:-6,sitLeft=()=>clamp(sit.dur-Math.max(0,sitAt()),0,sit.dur);
+async function sitBegin(){if(sit)return;if(br)brOff();stopTry();wake();const r=left(),me=sit={dur:S.zMin*60,every:S.zEvery*60,nodes:[],was:{name:S.name,lv:{...S.lv}}};rem=r;
+  const v=S.zMix,m=SITS.find(x=>x[0]==v)||S.mixes.filter(x=>'m:'+x.name==v).map(x=>[x.name,x.lv])[0];if(v=='none:')setMix('Silence',{});else if(m)setMix(m[0],m[1]);if(v!='none:'&&!Object.keys(S.lv).length)setMix(...SITS[0]);
+  if(!playing)play();$('top').classList.add('br');$('sitting').hidden=false;scrollTo({top:0,behavior:still?'auto':'smooth'});$('zP').hidden=false;$('zP').textContent='Pause';$('zE').textContent='End session';$('zP').focus({preventScroll:true});sitShow();awake();
+  const b=await bellBuf(S.zBell);if(sit!==me)return;const t=me.t0=ctx.currentTime+5,at=[0];if(me.every)for(let k=me.every;k<me.dur-15;k+=me.every)at.push(k);at.push(me.dur,me.dur+5,me.dur+10);me.nodes=at.map(a=>ringAt(b,t+a));plan();show()}
+function sitShow(){if(!sit)return;const a=sitAt();if(a>=sit.dur&&!sit.done){sit.done=true;sitLog(sit.dur/60);$('zP').hidden=true;$('zE').textContent='Done'}
+  const m=sit.dur/60,h=sit.done?'Session complete':sit.paused?'Paused':a<0?'Settle in':S.name,c=sit.done?`You sat for ${m} minute${m==1?'':'s'}`:a<0&&!sit.paused?'Sit tall, let your hands rest':fmt(sitLeft())+' left';if($('zT').textContent!=h)$('zT').textContent=h;if($('zC').textContent!=c)$('zC').textContent=c;
+  if(sit.done&&playing&&a>sit.dur+22){pause();awake()}}
+function sitLog(m){if(m<1)return;S.sits.push([Date.now(),Math.round(m)]);S.sits=S.sits.slice(-400);save();sitOpts()}
+let sitT;function sitToggle(){if(sit.done)return sitClose();const t=ctx.currentTime;clearTimeout(sitT);if(sit.paused){sit.paused=false;ctx.resume();quiet.play().catch(()=>{});for(const i in V)V[i].el&&V[i].el.play().catch(()=>{});playG.gain.setTargetAtTime(1,t,.3)}
+  else{sit.paused=true;playG.gain.setTargetAtTime(0,t,.08);sitT=setTimeout(()=>{if(sit&&sit.paused){ctx.suspend();quiet.pause();for(const i in V)V[i].el&&V[i].el.pause()}},450)}$('zP').textContent=sit.paused?'Resume':'Pause';sitShow();show()}
+function sitClose(){if(!sit)return;const s=sit,a=sitAt();clearTimeout(sitT);if(s.paused)ctx.resume();if(!s.done)sitLog(Math.floor(a/60));s.nodes.forEach(x=>{try{x.stop(ctx.currentTime+(s.done?6:.3))}catch(e){}});endAt=Date.now()+rem*1000;sit=null;if(playing)pause();$('top').classList.remove('br');$('sitting').hidden=true;if(S.name=='Silence')setMix(s.was.name,s.was.lv);awake();show()}
+$('go').onclick=sitBegin;$('zP').onclick=sitToggle;$('zE').onclick=sitClose;
+
+/* ---------- waking ---------- */
+let ringing=null,trying=null;
+function nextAt(){const[h,m]=S.at.split(':').map(Number),d=new Date();d.setHours(h,m,0,0);if(d<=Date.now())d.setDate(d.getDate()+1);return+d}
+function alarm(){const b=$('arm');b.setAttribute('aria-pressed',!!S.armed);b.textContent=S.armed?'Alarm is set':'Set alarm';if(S.armed){const m=Math.max(1,Math.round((S.armed-Date.now())/60000));$('armSub').textContent='Rings in '+(m>=60?Math.floor(m/60)+' h ':'')+m%60+' min'}else $('armSub').textContent=''}
+$('at').value=S.at;$('aSnd').value=S.aSnd;$('aRise').value=S.aRise;$('note').value=S.note;
+$('at').onchange=e=>{if(!e.target.value)return;S.at=e.target.value;if(S.armed)S.armed=nextAt();save();alarm()};
+$('arm').onclick=()=>{S.armed=S.armed?0:nextAt();if(S.armed){wake();sound(S.aSnd)}else if(!playing&&ctx){ctx.suspend();quiet.pause()}save();show();S.armed?awakeOr('Alarm set for '+clock(new Date(S.armed))+'.'):awake()};
+$('aSnd').onchange=e=>{S.aSnd=e.target.value;save();if(trying){stopTry();$('try').click()}};$('aRise').onchange=e=>{S.aRise=+e.target.value;save()};$('note').oninput=e=>{S.note=e.target.value;save()};
+async function ringer(rise,from){const o=await sound(S.aSnd);if(!o.b){o.b=ctx.createBuffer(2,o.L.length,o.sr);o.b.copyToChannel(o.L,0);o.b.copyToChannel(o.R,1);o.L=o.R=null}
+  const s=ctx.createBufferSource();s.buffer=o.b;s.loop=true;s.connect(alG);s.start();const g=alG.gain,t=ctx.currentTime;g.cancelScheduledValues(t);g.setValueAtTime(from,t);g.exponentialRampToValueAtTime(2,t+rise);return s}
+const stopTry=()=>{if(!trying)return;const s=trying;trying=null;$('try').textContent='Hear it';alG.gain.cancelScheduledValues(0);alG.gain.setTargetAtTime(0,ctx.currentTime,.15);setTimeout(()=>{s.stop&&s.stop();if(!playing&&!S.armed&&!ringing&&!trying)ctx.suspend()},900)};
+$('try').onclick=async()=>{if(trying)return stopTry();wake();trying={};$('try').textContent='Stop';const me=trying,s=await ringer(2,.2);if(trying===me)trying=s;else s.stop();setTimeout(()=>trying===s&&stopTry(),12000)};
+async function ring(){const due=S.armed;S.armed=0;save();stopTry();sitClose();if(playing)pause();dim(false);$('rTime').textContent=clock(new Date(due));$('rNote').textContent=S.note;$('rLab').hidden=$('rNote').hidden=!S.note.trim();const h=new Date(due).getHours();$('rHi').textContent=h<4||h>=17?'Time to wake up':h<12?'Good morning':'Good afternoon';$('ring').hidden=false;cover();$('rOff').focus();
+  ringing={};wake();const me=ringing,s=await ringer(S.aRise*60,.03);if(ringing===me)ringing=s;else s.stop();show()}
+function hushRing(){const s=ringing;ringing=null;$('ring').hidden=true;cover();if(s&&ctx){alG.gain.cancelScheduledValues(0);alG.gain.setTargetAtTime(0,ctx.currentTime,.2);setTimeout(()=>{s.stop&&s.stop();if(!playing&&!S.armed&&!ringing)ctx.suspend()},1200)}awake()}
+$('rOff').onclick=()=>{hushRing();show()};$('snooze').onclick=()=>{hushRing();S.armed=Date.now()+540000;save();show();awake();toast('Snoozing until '+clock(new Date(S.armed))+'.')};
+function cycles(){const b=Date.now()+15*60000;const H=[6,5,4].map(c=>{const d=new Date(Math.ceil((b+c*5400000)/300000)*300000);return`<li><button type="button" data-c="${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}"><span class="t">${clock(d)}</span><span class="soft">${c*1.5} hours, ${c} cycles</span></button></li>`}).join('');if(H!=cycles.h)$('cyc').innerHTML=cycles.h=H}
+$('cyc').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.at=$('at').value=b.dataset.c;S.armed=nextAt();wake();sound(S.aSnd);save();show();awakeOr('Alarm set for '+clock(new Date(S.armed))+'.')};
+
+/* ---------- dim screen, keeping the device awake ---------- */
+let lock,dimmed=false,nT;async function awake(){const want=S.armed||br||sit&&!sit.done||dimmed&&playing;try{if(want&&!lock&&!document.hidden){lock=await navigator.wakeLock.request('screen');lock.onrelease=()=>lock=null}else if(!want&&lock)lock.release()}catch(e){}return!!lock}
+const awakeOr=async t=>{const held=await awake();toast(held?t:t+' This browser can\'t keep the screen on, so turn off auto-lock for tonight.')};
+const cover=()=>{for(const e of document.querySelectorAll('body>section,body>footer,#dock'))e.inert=dimmed||!$('ring').hidden};
+function dim(on){if(on==dimmed)return;dimmed=on;$('night').hidden=!on;cover();document.body.style.overflow=on?'hidden':'';time();awake();if(on){stir();try{document.documentElement.requestFullscreen({navigationUI:'hide'}).catch(()=>{})}catch(e){}}else if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});kick()}
+const stir=()=>{$('night').classList.add('awake');clearTimeout(nT);nT=setTimeout(()=>$('night').classList.remove('awake'),4500)};
+$('dimOn').onclick=()=>dim(true);$('nOff').onclick=e=>{e.stopPropagation();dim(false)};for(const x of['pointermove','pointerdown','focusin'])$('night').addEventListener(x,stir);
+document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||document.querySelector('dialog[open]')||/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)&&e.target.type!='range')return;
+  if(e.key=='Escape'){if(dimmed)dim(false);else if(br)brOff()}else if(!$('ring').hidden)return;else if(e.key==' '&&(e.target.tagName!='BUTTON'||dimmed)){e.preventDefault();toggle()}else if(e.key=='d'||e.key=='D')dim(!dimmed);else if((e.key=='t'||e.key=='T')&&!dimmed)setTheme(THEMES[(THEMES.findIndex(x=>x[0]==S.theme)+1)%THEMES.length][0])});
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&dimmed)dim(false)});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){awake();if(ctx&&(playing&&!(sit&&sit.paused)||S.armed))ctx.resume();tick();kick()}});
+if('mediaSession'in navigator)for(const[a,f]of[['play',()=>sit?sit.paused&&sitToggle():play()],['pause',()=>sit?!sit.paused&&!sit.done&&sitToggle():pause()],['stop',()=>sit?sitClose():pause()]])try{navigator.mediaSession.setActionHandler(a,f)}catch(e){}
+
+/* ---------- the clock: in a worker, because tabs in the background slow their own ---------- */
+let n=0,lastDim=0;function tick(){n++;sitShow();if(playing&&T()&&left()<=0){pause(true);toast('Timer finished. Sleep well.')}
+  if(S.armed&&Date.now()>=S.armed){if(Date.now()-S.armed<3600000)ring();else{S.armed=0;save();show()}}
+  if(playing&&S.dim&&!dimmed&&lastDim!=playedAt&&Date.now()-playedAt>S.dim*60000&&!document.querySelector('dialog[open]')){lastDim=playedAt;dim(true)}
+  if(n%9==0&&playing&&S.drift)drift();if(n%30==0){alarm();cycles();if(dimmed)$('nBox').style.transform=`translate(${(Math.random()-.5)*8}vw,${(Math.random()-.5)*16}vh)`}time()}
+try{const w=new Worker(URL.createObjectURL(new Blob(['setInterval(()=>postMessage(0),1000)'],{type:'text/javascript'})));w.onmessage=tick;w.onerror=()=>setInterval(tick,1000)}catch(e){setInterval(tick,1000)}
+
+/*SCENE*/
+const cv=$('scene');let big,cw,ch,cs,vis=true,looping=false,last=0,kk=.5,st=20,mf=1;
+function size(){const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,1.6),c=getComputedStyle($('name')),sh=clamp($('ctl').getBoundingClientRect().top-r.top-parseFloat(getComputedStyle($('ctl')).marginTop)-parseFloat(c.fontSize)*1.1-46,r.height*.42,r.height*.72);if(!r.width||r.width==cw&&r.height==ch&&Math.abs(sh-cs)<3)return;cw=r.width;ch=r.height;cs=sh;cv.width=Math.round(cw*d);cv.height=Math.round(ch*d);big=scene(cv,cw,ch,{shore:cs});paint(performance.now())}
+function paint(now){const dt=Math.min(.1,(now-last)/1000);last=now;if(!still)st+=dt;kk+=((playing?1:.55)-kk)*Math.min(1,dt*1.2);const want=sit?clamp(Math.max(0,sitAt())/sit.dur,.04,1):S.timer&&!br?clamp(left()/total,0,1):1;mf+=(want-mf)*(still?1:Math.min(1,dt*2.5));big.draw(st,sit?{...S.lv,_sit:1}:S.lv,mf,breathe(now),still?1:kk)}
+function loop(now){if(document.hidden||!vis||dimmed||still&&!br){looping=false;return}if(now-last>31)paint(now);requestAnimationFrame(loop)}
+function kick(){if(!big)return;if(still&&!br)paint(performance.now());else if(!looping){looping=true;last=performance.now();requestAnimationFrame(loop)}}
+const ro=new ResizeObserver(size);ro.observe(cv);ro.observe($('ctl'));document.fonts&&document.fonts.ready.then(size);
+const io=new IntersectionObserver(e=>{vis=e[0].isIntersecting;kick()});io.observe(cv);
+const io2=new IntersectionObserver(e=>$('dock').classList.toggle('up',!e[0].isIntersecting));io2.observe($('ctl'));
+
+/* ---------- themes ---------- */
+function looks(){const now=S.theme,t=st||20;$('looks').innerHTML=THEMES.map(([n])=>`<button type="button" data-t="${n}"><canvas width="336" height="210" aria-hidden="true"></canvas><span>${n}</span></button>`).join('');
+  $('looks').querySelectorAll('canvas').forEach((c,i)=>{useRamp(THEMES[i][0]);makeSky();scene(c,480,300,{cam:'wide'}).draw(t,S.lv,1,1,1)});useRamp(now);makeSky();lookOn()}
+const lookOn=()=>{for(const b of $('looks').children)b.setAttribute('aria-pressed',b.dataset.t==S.theme)};
+function setTheme(n){if(n==S.theme)return;const go=()=>{S.theme=n;useRamp(n);makeSky();paintPage();cw=0;size();moods();nights();lookOn();save()};if(document.startViewTransition&&!still&&!document.hidden)document.startViewTransition(go);else go()}
+$('look').onclick=()=>{looks();$('dLook').showModal()};$('lookOff').onclick=()=>$('dLook').close();$('looks').onclick=e=>{const b=e.target.closest('[data-t]');b&&setTheme(b.dataset.t)};$('dLook').onclick=e=>{if(e.target==$('dLook'))$('dLook').close()};
+
+groups();moods();nights();cycles();size();show();
+if(S.armed){if(S.armed<Date.now()-600000)S.armed=0;else{toast('Your alarm is still set. Tap anywhere so it can sound.');addEventListener('pointerdown',()=>{wake();sound(S.aSnd)},{once:true})}show()}
+/* ---------- as an app ---------- */
+{let ask;const offer=(txt,label)=>{$('install').hidden=false;if(txt)$('instTxt').textContent=txt;$('instBtn').hidden=!ask;$('instNav').hidden=!ask;if(label)$('instBtn').textContent=$('instNav').textContent=label},gone=()=>{$('install').hidden=$('instNav').hidden=true};
+$('instBtn').onclick=$('instNav').onclick=()=>ask&&ask();
+const alone=matchMedia('(display-mode:standalone)').matches||navigator.standalone;
+if(window.NIDRA_APP){if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+  addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=async()=>{e.prompt();const c=await e.userChoice;if(c.outcome=='accepted')gone()};offer()});addEventListener('appinstalled',gone);
+  const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||/Mac/.test(ua)&&navigator.maxTouchPoints>1;if(!alone&&ios)offer('To install it, tap Share in Safari, then Add to Home Screen.');else if(!alone&&/Mac/.test(ua)&&/Safari/.test(ua)&&!/Chrom|Edg|Firefox/.test(ua))offer('To install it, open the File menu in Safari and choose Add to Dock.')}
+else if(window.claude&&claude.use)claude.use('desktop').then(async d=>{if(!d)return;if(d.app)return d.app.dock.setIcon(icon(256,true).toDataURL('image/png'));const set=s=>{if(s=='available'){ask=()=>d.install.request().then(set);offer()}else if(s=='installed'){ask=d.install.open?()=>d.install.open():null;if(ask)offer('Nidra is installed on this computer.','Open app');else gone()}else if(s=='unavailable')gone()};set(await d.install.state())}).catch(()=>{})}
+setTimeout(()=>Object.keys(S.lv).forEach(i=>i.startsWith('own')||sound(i)),400);
+}
+</script>
+</body>
+</html>
