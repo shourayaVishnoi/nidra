@@ -1,5 +1,5 @@
 // Scenes: [id, name, what keeps the time, the palette it arrives in]
-const SCENES=[['lake','Moonlit lake','The moon wanes','Mulberry'],['jharokha','Jharokha','A palace moon wanes','Dusk'],['shore','Shore','The sun goes down','Ember'],['seat','Window seat','The candle burns down','Midnight'],['zen','Zen garden','The circle unwinds','Moonstone'],['orbit','Orbit','A small moon goes round','Aurora']];
+const SCENES=[['lake','Moonlit lake','The moon wanes','Mulberry'],['jharokha','Jharokha','A palace moon wanes','Dusk'],['shore','Shore','The sun goes down','Ember'],['seat','Window seat','The candle burns down','Midnight'],['zen','Zen garden','The circle unwinds','Moonstone'],['orbit','Orbit','A small moon goes round','Aurora'],['gompa','Mountain monastery','The butter lamps go out','Glacier'],['balcony','Monsoon balcony','The city goes to sleep','Monsoon'],['kettu','Backwaters','The boat drifts home','Peacock']];
 const dress=w=>document.documentElement.dataset.world=SCENES.some(s=>s[0]==w)?w:'lake';
 // Palettes. Every colour in the app is written once, in Mulberry; a theme keeps its lightness and gives it new colour,
 // so contrast stays the same everywhere. Each stop is [lightness, strength, hue] in OKLCH.
@@ -13,6 +13,9 @@ const THEMES=[['Mulberry',null],
  ['Sandalwood',[[.2,.026,55],[.4,.056,52],[.6,.082,60],[.8,.07,78],[.92,.035,86]]],
  ['Ember',[[.2,.04,330],[.38,.08,350],[.57,.105,22],[.78,.09,58],[.92,.045,80]]],
  ['Aurora',[[.2,.04,285],[.38,.065,265],[.56,.066,205],[.78,.06,165],[.92,.03,110]]],
+ ['Glacier',[[.2,.03,250],[.42,.042,240],[.62,.036,225],[.82,.022,210],[.94,.01,210]]],
+ ['Monsoon',[[.2,.018,175],[.4,.028,168],[.6,.032,150],[.8,.055,82],[.92,.03,85]]],
+ ['Saffron',[[.2,.04,12],[.4,.085,22],[.6,.12,48],[.8,.11,72],[.92,.05,86]]],
  ['Moonstone',[[.2,.007,265],[.5,.012,255],[.8,.012,85],[.92,.012,85]]]];
 let ramp=null,hues=new Map;
 const LAMP=/^#(ffd9b5|ffdfc4|ffdcbf|ffe9d2)/; // lamplight stays warm in every theme

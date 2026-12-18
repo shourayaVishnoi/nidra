@@ -2,7 +2,7 @@
 
 Sleep and meditation sounds, with a moon that keeps time. Mix 40 sounds, set a sleep timer that fades out, sit timed meditations with bells, follow a breathing guide and wake gently.
 
-Six illustrated scenes, each with its own lettering, shapes and way of keeping time, and eleven colour palettes plus your own.
+Nine illustrated scenes, each with its own lettering, shapes and way of keeping time (among them a Himalayan monastery whose butter lamps go out one by one, a monsoon balcony where the city goes to sleep, and a Kerala houseboat that drifts home), and fourteen colour palettes plus your own.
 
 It can also wind you down with one tap, read guided pieces in English and Hindi, play nights that change until morning, time study sessions, share a mix as a link and keep a small sleep diary.
 
